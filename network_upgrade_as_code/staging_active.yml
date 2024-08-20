@@ -60,12 +60,12 @@
       sha_hash: 6040df3407bba2c311119d6618bdce060c5232cf03ddbaf5ae05107889c76f6d6c1b19b91efd8b3149b4fcb52261a2ba29596ca9d2a3370931426574eef8beba
     when: new_version == "17.07.01a" 
 
-  - name: Verify MD5 Hash of Image File
+  - name: Verify SHA512 Hash of Image File
     vars:
       ansible_command_timeout: 1200
     ios_command:
-      commands: 'verify /md5 bootflash:/{{ new_image_ios }} {{ md5_hash }}'
-    register: md5_hash_verification_results
+      commands: 'verify /sha512 bootflash:/{{ new_image_ios }} {{ sha_hash }}'
+    register: sha_hash_verification_results
   
   - name: Set SHA512_hash_verification to pass/fail
     ansible.builtin.set_fact:
