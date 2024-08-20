@@ -59,15 +59,15 @@
 
   - name: show bootloader config
     cisco.ios.ios_command:
-      commands: 'sh run | s boot'
-    register: boot2
+      commands: 'sh version'
+    register: version2
 
   - name: assert bootloader config changed
     ansible.builtin.assert:
       that: 
-        - "new_image_ios in boot2['stdout'][0]"
-      fail_msg: "{{new_image_ios}} is not present"
-      success_msg: "{{new_image_ios}} is present"
+        - "new_version in version2['stdout'][0]"
+      fail_msg: "{{new_version}} is not present"
+      success_msg: "{{new_version}} is present"
   
     
 
