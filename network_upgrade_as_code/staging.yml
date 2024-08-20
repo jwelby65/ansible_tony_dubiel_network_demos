@@ -51,7 +51,12 @@
       commands: 'verify /sha512 bootflash:/{{ new_image_ios }} {{ sha_hash }}'
     register: sha_hash_verification_results
   
-  - name: Set md5_hash_verification to pass/fail
+  - name: Set SHA512_hash_verification to pass/fail
     ansible.builtin.set_fact:
       sha_hash_verification: "pass"
     when: sha_hash_verification_results.stdout[0].find('Verified') != -1
+
+  - name: Fail Task if SHA512 Hash Check Fails
+    fail:
+      msg: "SHA512 Hash Check Fails. Please check the uploaded image!"
+    when: sha_hash_verification_results.stdout[0].find('Verified') == -1
