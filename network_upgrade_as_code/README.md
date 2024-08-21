@@ -118,6 +118,18 @@ sh ver
 Cisco IOS XE Software, Version 17.07.01a
 ~~~
 
+## Optional Catalyst Upgrade
+Install mode is the newer mode to run an upgrade. This breaks the .bin file up into smaller .pkg files that must be loaded into memory independently of each other.
+This type of upgrades use a workflow that involves three steps: add, activate, and commit
+
+#### Step 1 - Replace playbook for Staging and Upgrade
+~~~
+staging_active.yml
+upgrade_active.yml
+~~~
+
+#### Step 2 - rerun Network-Upgrade-Workflow template 
+
 # Key Takeaways
 * Ansible can scp firmware images to network devices. `netcommon.net_put` 
 * Approval nodes can control when an upgrade will be activated based on change control. 
