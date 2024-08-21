@@ -18,7 +18,7 @@
 4. Launch the Dnac-Compliance job-template to check if the current Network Device software versions are in compliance
 
 ## Objective
-Demonstrate Ansible working `Better Together` with Cisco DNAC by saving the DNAC device configuration backups to a git repository. The Git repo is foundational for infrastucture as code and offers a method for managing single source of truth and configuration drift "diff" checks. The second part of the demo highlights AAP's ability to glean device information from DNAC to use for easy to impliment compliance checks.
+Demonstrate Ansible working `Better Together` with Cisco DNAC (Catalyst Center) by saving the DNAC device configuration backups to a git repository. The Git repo is foundational for infrastucture as code and offers a method for managing single source of truth and configuration drift "diff" checks. The second part of the demo highlights AAP's ability to glean device information from DNAC to use for easy to impliment compliance checks.
 ## Overview
 In this demo we will check configurations from DNAC `Catalyst Center` as a Single Source of truth for Ansible. In turn we can reconcile any confiuration drift before pushing changes via automation. In the second part of the demo we use DNAC device information for compliance checks or optionally pass DNAC config data to other external CMDB systems etc.
 
