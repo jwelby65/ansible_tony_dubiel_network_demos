@@ -1,0 +1,15 @@
+---
+- name: Check Ports
+  hosts: switches
+  gather_facts: false
+
+  tasks:
+
+  - name: Gather Trunk Ports
+    cisco.nxos.l2_interfaces:
+      state: gathered
+    notify: Trunks
+    when: gathered.mode == trunk
+
+  handlers:
+  - name: Trunks
