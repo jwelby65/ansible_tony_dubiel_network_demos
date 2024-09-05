@@ -4,12 +4,39 @@
   gather_facts: false
 
   tasks:
+    - name: Gather interfaces resources
+      cisco.nxos.nxos_facts:
+        gather_network_resources:
+          - interfaces
+          - l2_interfaces
 
-  - name: Gather Trunk Ports
-    cisco.nxos.l2_interfaces:
-      state: gathered
-    notify: Trunks
-    when: gathered.mode == trunk
+    - name: Set Description Filter
+      set_fact:
+        descr: "{{ ansible_facts.network_resources.interfaces | selectattr('description', 'defined') }}"
 
-  handlers:
-  - name: Trunks
+    - name: list_descriptions
+      ansible.builtin.debug:
+        msg:
+          - "host_name: {{ inventory_hostname }}"
+          - "{{ descr | selectattr('description', 'equalto', 'trunk port') | list }}"
+          - "{{ descr | selectattr('description', 'equalto', 'access port') | list }}"
+
+    - name: Set Trunk Filter
+      set_fact:
+        native: "{{ ansible_facts.network_resources.l2_interfaces | selectattr('mode', 'defined')}}"
+
+    - name: List the trunk ports based on match
+      ansible.builtin.debug:
+        msg:
+          - "host_name: {{ inventory_hostname }}"
+          - "{{ native | selectattr('trunk.native_vlan', 'equalto', 199) | list }}"
+
+    - name: Set Access Vlan Filter
+      set_fact:
+        access_ports: "{{ ansible_facts.network_resources.l2_interfaces | selectattr('access', 'defined')}}"
+
+    - name: List the Access ports based on match
+      ansible.builtin.debug:
+        msg:
+          - "host_name: {{ inventory_hostname }}"
+          - "{{ access_ports | selectattr('access.vlan', 'equalto', 100) | list }}"

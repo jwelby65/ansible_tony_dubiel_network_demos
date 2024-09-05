@@ -70,22 +70,70 @@ controller_credentials:
       email: "admin@example.com"
     organization: "Red Hat network organization"
 
+    - name: Create a job-template - Network-Brownfield-Diff
+      ansible.controller.job_template:
+        name: "Network-Brownfield-Resource-Diff"
+        organization: "Red Hat network organization"
+        inventory: "Workshop Inventory"
+        project: "Student Project"
+        playbook: "network_brownfield_resource_modules/diff.yml"
+        credentials:
+          - "Workshop Credential"
+        execution_environment: "Validated Network"
+        job_type: check
+        diff_mode: true
+        state: "present"    
+
+    - name: Create a job-template - Network-Brownfield-Check-Ports
+      ansible.controller.job_template:
+        name: "Network-Brownfield-Check-Ports"
+        organization: "Red Hat network organization"
+        inventory: "Workshop Inventory"
+        project: "Student Project"
+        playbook: "network_brownfield_resource_modules/checkports.yml"
+        credentials:
+          - "Workshop Credential"
+        execution_environment: "Validated Network"
+        state: "present" 
+
 controller_templates:
-  - name: "Network-Upgrade-Staging"
+  - name: "Network-Brownfield-Resource-Modules"
     organization: "Red Hat network organization"
     inventory: "Workshop Inventory"
     project: "Student Project"
-    playbook: "network_upgrade_as_code/staging.yml"
+    playbook: "network_brownfield_resource_modules/brownfield.yml"
     credentials:
       - "Workshop Credential"
     execution_environment: "Validated Network"
     state: "present"
 
-  - name: "Network-Upgrade-Upgrade"
+  - name: "Network-Brownfield-Resource-Deploy"
     organization: "Red Hat network organization"
     inventory: "Workshop Inventory"
     project: "Student Project"
-    playbook: "network_upgrade_as_code/upgrade.yml"
+    playbook: "network_brownfield_resource_modules/deploy.yml"
+    credentials:
+      - "Workshop Credential"
+    execution_environment: "Validated Network"
+    state: "present"
+
+  - name: "Network-Brownfield-Resource-Diff"
+    organization: "Red Hat network organization"
+    inventory: "Workshop Inventory"
+    project: "Student Project"
+    playbook: "network_brownfield_resource_modules/diff.yml"
+    credentials:
+      - "Workshop Credential"
+    execution_environment: "Validated Network"
+    state: "present"
+    job_type: check
+    diff_mode: true
+
+  - name: "Network-Brownfield-Config-Ports"
+    organization: "Red Hat network organization"
+    inventory: "Workshop Inventory"
+    project: "Student Project"
+    playbook: "network_brownfield_resource_modules/configports.yml"
     credentials:
       - "Workshop Credential"
     execution_environment: "Validated Network"
@@ -113,36 +161,4 @@ controller_groups:
     inventory: "Workshop Inventory"
     state: present
    
-  - name: "Network-Brownfield-Resource-Modules"
-    organization: "Red Hat network organization"
-    inventory: "Workshop Inventory"
-    project: "Student Project"
-    playbook: "network_brownfield_resource_modules/brownfield.yml"
-    credentials:
-      - "Workshop Credential"
-      - "Gitea Credential"
-    execution_environment: "Validated Network"
-    state: "present"
-
-  - name: "Network-Brownfield-Resource-Deploy"
-    organization: "Red Hat network organization"
-    inventory: "Workshop Inventory"
-    project: "Student Project"
-    playbook: "network_brownfield_resource_modules/deploy.yml"
-    credentials:
-      - "Workshop Credential"
-    execution_environment: "Validated Network"
-    state: "present"
-
-  - name: "Network-Brownfield-Resource-Diff"
-    organization: "Red Hat network organization"
-    inventory: "Workshop Inventory"
-    project: "Student Project"
-    playbook: "network_brownfield_resource_modules/diff.yml"
-    credentials:
-      - "Workshop Credential"
-    execution_environment: "Validated Network"
-    job_type: check
-    diff_mode: true
-    state: "present"    
-
+  

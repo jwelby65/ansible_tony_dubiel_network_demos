@@ -1757,6 +1757,18 @@
         job_type: check
         diff_mode: true
         state: "present"    
+
+    - name: Create a job-template - Network-Brownfield-Check-Ports
+      ansible.controller.job_template:
+        name: "Network-Brownfield-Check-Ports"
+        organization: "Red Hat network organization"
+        inventory: "Workshop Inventory"
+        project: "Student Project"
+        playbook: "network_brownfield_resource_modules/checkports.yml"
+        credentials:
+          - "Workshop Credential"
+        execution_environment: "Validated Network"
+        state: "present"   
     
     - name: Add Host
       ansible.controller.host:
