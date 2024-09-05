@@ -60,6 +60,7 @@ sw
 sw mode access
 sw access vl 100
 description access port
+end
 
 Step 3: Launch the "Network-Brownfield-Config-Ports" job template 
 Observe how the ansible_facts with network resource modules and selectattr filters can match on specific keys. 
