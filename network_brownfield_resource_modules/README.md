@@ -28,7 +28,7 @@ NXAPI: 443
 6. Run the `network_brownfield_deploy` Job-template for the deploy.yml playbook to add the change
 
 7. Optional `Check Ports` Demo
-In this dem we will identify interfaces/l2_interfaces that match specific configurations. This demo uses network resource module facts and selectattr filters.
+* In this demo we identify interfaces/l2_interfaces that match specific configurations. This demo uses network resource module facts and selectattr filters.
 
 Step 1: ssh to the Cisco NXOS always on sandbox.
 
