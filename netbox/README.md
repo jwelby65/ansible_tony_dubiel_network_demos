@@ -2,7 +2,7 @@
  - [Menu of Demos](../README.md)
 
 # Summary of steps
-1. Connect to Netbox Demo server to create and copy an API token
+1. Connect to Netbox Demo sandbox to create and copy an API token
 https://netbox-demo.netboxlabs.com/ user=admin pass=admin
 2. Launch the Network-Netbox-Setup Job Template to configure a device and settings on Netbox
 3. Review the Netbox GUI (devices, templates etc)
