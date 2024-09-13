@@ -319,7 +319,7 @@ Optional: make a change to rtr2 and rtr4 for the Arista routers and rerun the Ne
 # Key Takeaways
 * The network.backup.run validated role backups router configs to Git using branches.
 * The role uses remote SCM parameters, if more flexibility is needded than adjust git parameters dirrectly from the ansible.scm collection (we did the latter)
-* Each branch of backups can be used as an inteded config or for restoral purposes.
+* Each branch of backups can be used as an intended config or for restoral purposes.
 * The intended config compares diffs between the chosen backup and the device's running configuration.
 * When configuration drift (diff) is detected, then a backup configuration can be pushed back to the device for a configuration overwrite to restore.
 
