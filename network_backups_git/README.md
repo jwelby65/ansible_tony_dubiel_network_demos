@@ -105,7 +105,7 @@ rtr3                       : ok=8    changed=1    unreachable=0    failed=0    s
 rtr4                       : ok=8    changed=1    unreachable=0    failed=0    skipped=9    rescued=0    ignored=0   
 ```
 ### Step 2 - Review Branches
-Note, the following steps provide GIT CLI instructions but you're familiar with gitea you can use the gitea gui/web as an alternative.
+Note, the following steps provide GIT CLI instructions but if you're familiar with gitea you can use the gitea gui/web as an alternative.
 Simply open a tab and paste in your lab url and modify it to append `/gitea`
 #### For example:
 ```
