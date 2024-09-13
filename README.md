@@ -198,7 +198,6 @@ Running the gitea.yml playbook will output to the terminal all of the tasks that
 cd network-demos-repo
 git status
 ```
-
 ### Step 4 - Open the project directory in Visual Studio Code
 
 Click on the files icon in the upper right corner of your Visual Studio Code window, and click `Open Folder`.
@@ -208,19 +207,9 @@ Click on the files icon in the upper right corner of your Visual Studio Code win
 In the pop-up window, choose the `/home/student/netowrk-demos-repo` folder, and select `OK`.
 
  
-## Exercise 2: Controller as Code
+## Step 5: Controller as Code
 
-## Table of Contents
-- [Step 1 - Variables](#step-1-variables)
-- [Step 2 - Using the Terminal](#step-2-using-the-terminal)
-- [Step 3 - Run Playbook](#step-3-run-playbook)
-- [Step 4 - Commit to git](#step4-commit-to-git)
-
-## Objective
-
-In this exercise you will use the ansible.controller collection to configure the AAP Controller. You will utilize the VSCode as part of your student workshop environment. By modifify and running a playbook from the ansible-navigtor CLI, we can avoid the AAP Controller GUI to configure additional elements needed for the subsequent demos. 
-
-### Step 1 - Variables
+### Variables
 
 - Connect to Visual Studio Code from the Workshop launch page (provided by your instructor).  The password is provided below the WebUI link.
 
@@ -235,7 +224,7 @@ In this exercise you will use the ansible.controller collection to configure the
 3. Locate and review the /controller-as-code/setup.yml
 4. Examine the playbook tasks
 
-### Step 2 - Run Playbook 
+### Step 6 - Run Playbook 
 The setup.yml playbook will require extra variables when running in ansible-navigator.
 
 - The CONTROLLER_PASSWORD in setup.yml is the same password assigned to your RHDP student POD for the Ansible Controller
@@ -275,7 +264,7 @@ ok: [localhost]
  TASK [Gitea Credential] *******************************************************
 ok: [localhost]
 ```
-### Step 4 Access the AAP Controller
+### Step 7 Access the AAP Controller
 
 Access your AAP from the https://xxxxx.example.opentlc.com/ link. 
 - Your link is int RHDP pod information.
