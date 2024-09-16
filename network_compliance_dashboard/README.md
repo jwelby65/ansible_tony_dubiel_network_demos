@@ -6,7 +6,7 @@
 2. Create some configurations for devices 
 3. Use Network facts to create dynamic documentation
 4. Compare desired configurations in a jinja2 html template
-5. Mark in red compliance violations on the dashboard
+5. Mark in `red` any compliance violations displayd on the dashboard
 6. Resolve compiance conficts
 7. Update Dashboard
 8. Optional - Create a schedule to automatically update the dashboard
@@ -24,17 +24,19 @@
   - [Step 9 - Optional Challenge](#step-9-optional-challenge)
 
 ## Objective
-Create a web based compliance dashboard and update with Ansible. 
+Create a web based compliance dashboard and update changes using Ansible. 
 
 ## Overview
-In this demo you will explore a `jinja2` template used to organize compliance focused data collected with network `facts` using ansible. The compliance violations are highlighted in red. 
-For this demo we will also utilize a role to install a podman container with a nginx web service to view our dashboard with the lab pod's public IP Address on tcp port 8088. As an optional bonus this job-template can be ran from a job scheduler to periodically update the dashboard.   
+In this demo you will explore a `jinja2` template that collects compliance focused data using network `facts`. Compliance violations are highlighted in red. 
+For this demo we will also utilize a role to install a podman container with a nginx web service to view our dashboard by accessing the lab pod's public IP Address with tcp port 8088. As an optional bonus this job-template can be ran from a job scheduler to periodically update the dashboard.  
 
 ### Step 1 - Run the Network-Config
-This job-template will run a playbook to configure some router items that fall under the scope of compliance.
+This job-template will run a playbook to configure some router items that fall under the scope of compliance. Please note, without running this playbook first the dashboard will fail.
+
+![network-config](../images)
 
 ### Step 2 - Run the Network-Compliance-Dashboard
-Copy the IP address for the dashboard in the job output.
+Copy the IP address for the dashboard in the job output. Copying with `Control C` works best here.
 
 `example output`
 ~~~
