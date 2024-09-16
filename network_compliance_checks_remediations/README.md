@@ -14,7 +14,7 @@
 [Table of Contents](#table-of-contents)
   - [Step 1 - Run the Workflow](#step-1---run-the-workflow)
   - [Step 2 - Verify the completed workflow](#step-2---verify-the-completed-workflow)
-  - [Step 3 - Run the Workflow with Stig](#step3---run-the-workflow-with-stig)
+  - [Step 3 - Run the Workflow with Stig](#step-3---run-the-workflow-with-stig)
 
 ## Objective
 Create a Workflow with a `self service survey` to select groups and roles to run compliance checks against. 
