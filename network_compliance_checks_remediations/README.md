@@ -9,7 +9,7 @@
 4. Review the run-mode output
 5. Use SSH to Validate the changes were made in routers 
 
-# Network Compliance Checks ans Remediations
+# Network Compliance Checks and Remediations
 
 [Table of Contents](#table-of-contents)
   - [Step 1 - Run the Workflow](#step-1---run-the-workflow)
@@ -58,7 +58,7 @@ ssh rtr1
 sh run | s ntp
 ~~~
 
-### Step 3 Run the Workflow with Stig 
+### Step 3 - Run the Workflow with Stig 
 Please note this option can only succeed, if selecting only with the Cisco group and only stig for the role in the survey.
 
 ![stig](../images/stig.png)
