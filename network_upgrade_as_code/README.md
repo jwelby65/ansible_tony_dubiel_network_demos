@@ -33,10 +33,11 @@ pip install gdown
 ~~~
 
 ### Step 2 - Download Images
-From the folder `network_upgrade_as_code/`
-1. 
+From the folder `6-network_upgrade_as_code/`
+
+1. gdown
 ~~~
-gdown https://drive.google.com/file/d/1cPPO1mxIZf4weIi497r3ffGC5g0_S58i
+gdown https://drive.google.com/uc?id=1cPPO1mxIZf4weIi497r3ffGC5g0_S58i
 ~~~
 2. Push to gitea repo
 This way the image files will be available for Ansible. Normally we would store these image files on a server instead of the git repo.
