@@ -50,15 +50,10 @@
     - check_image.stdout[0].find( new_image_ios )  == -1
     - inventory_hostname in groups['cisco']
   
-  - name: Set SHA512 Checksum for 17.06.06a
+  - name: Set SHA512 Checksum for 17.15.01a
     ansible.builtin.set_fact:
-      sha_hash: 16203bde20d10506cf8322b5baafbc582a1181cf51c7396c7c55a5e89cb40966176e83778b4c5ca30d8f8a7e4dfccfcb951f508eb9c67b1f85eca0f16c6881b5
-    when: new_version == "17.06.06a"
-
-  - name: Set SHA512 for 17.07.01a
-    ansible.builtin.set_fact:
-      sha_hash: 6040df3407bba2c311119d6618bdce060c5232cf03ddbaf5ae05107889c76f6d6c1b19b91efd8b3149b4fcb52261a2ba29596ca9d2a3370931426574eef8beba
-    when: new_version == "17.07.01a" 
+      sha_hash: 1627b090a42872b9b92d5fdd31f69356bf0f766cd24bcd2ccdc3c1b1bf642d965057288e49ecba96d8d683ecfc116c9a2f7381c739d60c23380ada498cea9f76
+    when: new_version == "17.15.01a"
 
   - name: Verify SHA512 Hash of Image File
     vars:
