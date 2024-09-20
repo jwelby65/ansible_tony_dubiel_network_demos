@@ -238,11 +238,12 @@ Ensure that the playbook removes the "errored" 192.168.1.3 network prefix mistak
 
 2. Review the changed entry for rtr1 to validate the 192.168.1.3 entry was successfully removed.
 
-
 Congratulations the Validated network.base collection has sucessfully reconciled your routers with the `host_vars` source of truth! 
 
 # Key Takeaways
-* 
+* Validated Content provides inteligent `roles` with out of the box configurations
+* Brownfield configurations can be gathered and pushed to a Git repo as a source of truth
+* Specialty valideated content make adds, changes, drift and rolebacks very easy.
 
 ## Return to Demo Menu
  - [Menu of Demos](../README.md)
