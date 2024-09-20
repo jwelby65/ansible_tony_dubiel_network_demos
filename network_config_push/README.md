@@ -100,11 +100,6 @@ ok: [rtr1] => {
 Explore the persist operation from the following demo to learn how to gather an native confgiuration from a brownfield device and convert it to YAML host_var files.
 
 - [Scoped Configuration Management](scoped_configuration_management/README.md)
-   * DEMO NAME: scoped_configuration_management
-   * [Demo Video](https://youtu.be/1z7NuObWhPE?si=vqB1QCBrMmY2cpor)
-   * Validated Content: `network.base` 
-   * Operations: Persist, Deploy, Detect, Remediate
-   * network.bgp
 
 # Key Takeaways
 * Self service and Workflow make it easy to orchestrate multipl playbooks in a simple approach
