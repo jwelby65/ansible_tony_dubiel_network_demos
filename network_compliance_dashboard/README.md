@@ -28,14 +28,18 @@ Create a web based compliance dashboard and update changes using Ansible.
 
 ## Overview
 In this demo you will explore a `jinja2` template that collects compliance focused data using network `facts`. Compliance violations are highlighted in red. 
-For this demo we will also utilize a role to install a podman container with a nginx web service to view our dashboard by accessing the lab pod's public IP Address with tcp port 8088. As an optional bonus this job-template can be ran from a job scheduler to periodically update the dashboard.  
+For this demo we will also utilize a role to install a podman container with a nginx web service to view our dashboard by accessing the lab pod's public IP Address with tcp port 8088. As an optional bonus this job-template can be ran from a job scheduler to periodically update the dashboard.   
 
 ### Step 1 - Run the Network-Config
-This job-template will run a playbook to configure some router items that fall under the scope of compliance. Please note, without running this playbook first the dashboard will fail.
+This job-template will run a playbook to configure some router items that fall under the scope of compliance. Please note, without running this playbook first the dashboard will fail!
+Fyi, to easily find the Network-Config template, use the search field.
 
-![network-config](../images)
+![Network-Config](../images/network_config.png)
 
 ### Step 2 - Run the Network-Compliance-Dashboard
+
+![Network-Dash](../images/network_compliance_dash.png)
+
 Copy the IP address for the dashboard in the job output. Copying with `Control C` works best here.
 
 `example output`
@@ -70,7 +74,7 @@ Open a tab from your own browser and paste the url from the previous step. You w
 desired_ios_version: "17.03.06"
 desired_eos_version: "4.27.1F-cloud"
 desired_junos_version: "22.3R2.11"
-desired_snmp: "student1"
+desired_snmp: "student2"
 desired_logging_host: "192.168.0.254"
 ~~~
 
@@ -104,11 +108,11 @@ that are included:
 ~~~
 
 ### Step 7 - Change the Variables
-The variables for the desired configs can be changed by running the solution. The solution changes the network_report.yml playbook to the a file with updated variables. Edit and launch the Network-Compliance-Dashboard after revising. See below..
+The variables for the desired configs can be changed by running the solution. The solution changes the network_report.yml playbook to the a file with updated variables. Edit and launch the Network-Compliance-Dashboard after revising. It's easier to navigate, if you backspace in the playbook rearch field . See below..
 
 ![solution](../images/dashsolution.png)
 
-Variables
+In the solution, the variables are defined with the correct values.
 ~~~
 desired_ios_version: "17.14.01a"
 desired_eos_version: "4.29.0F-cloud"
@@ -125,12 +129,28 @@ Run the `Network-Compliance-Dashboard` job-template and reload the dashboard tab
 ![Dash](../images/dash2.png)
 
 ### Step 8 - Optional Challenge
-Create a schedule in the AAP controller to run the Network-Compliance-Dashboard job-template periodically. No screen shots available.
+Create a schedule in the AAP controller to run the Network-Compliance-Dashboard job-template periodically. 
+
+1. Add a schedule to the Network-Compliance-Dashboard job-template
+![Schedule1](../images/schedule1.png)
+
+2. Set the schedule to start based on your local time (like a few minutes from now ) and to run every minute for two iterations. 
+![Schedule2](../images/schedule2.png)
+
+3. Validate that the schedule for the `dash` is added to the list of schedules.
+![Schedule3](../images/schedule3.png)
+
+4. Wait (the few minutes) and then check the jobs output to validate the schedule ran the Network-Compliance-Dashboard job-template twice sucessfully. 
+
+![Schedule3](../images/schedule4.png)
 
 ## Key Takeaways
-* Network Facts are an easy method to discover and collect the network device configurations
+* Network Facts are an easy method to discover and evaluate the configurations from network devices.
 * Dashboards and Reports are easy to populate with Network Facts
-* THe html template is easy to modify
+* The html template is easy to modify
+* This repository includes roles for customizing dashboards.
+  Customize the Dash: https://github.com/zjleblanc/zjleblanc.reporting/tree/master/zjleblanc/reporting/roles/cisco_facts
+
 
 ## Return to Demo Menu
  - [Menu of Demos](../README.md)
