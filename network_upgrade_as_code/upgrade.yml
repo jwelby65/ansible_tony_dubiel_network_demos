@@ -1,12 +1,9 @@
 ---
-- name: Playbook to upgrade .bin to router bootflash
+- name: Playbook to upgrade router 
   hosts: rtr1
   gather_facts: False
   vars:
    new_version: "{{ image_upgrade }}" 
-   #17.06.06a
-   #17.07.01a
-
    new_image_ios: "c8000v-universalk9.{{ new_version }}.SPA.bin" 
 
   tasks:

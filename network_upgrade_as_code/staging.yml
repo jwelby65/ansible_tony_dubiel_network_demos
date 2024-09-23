@@ -1,11 +1,9 @@
 ---
-- name: Playbook to stage/scp .bin to router bootflash
+- name: Playbook to stage/scp router bootflash
   hosts: rtr1 
   gather_facts: False
   vars:
    new_version: "{{ image_staging }}" 
-   #17.06.06a
-   #17.07.01a
    new_image_ios: "c8000v-universalk9.{{ new_version }}.SPA.bin" 
    ansible_network_cli_ssh_type: paramiko
 
