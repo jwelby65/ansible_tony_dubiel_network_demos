@@ -11,7 +11,8 @@ DOCUMENTATION = r'''
     description:
         - Retrieves inventory from DNA Center
         - Adds inventory to ansible working inventory
-
+    extends_documentation_fragment:
+        - constructed
     options:
         plugin:  
             description: Name of the plugin
@@ -20,15 +21,21 @@ DOCUMENTATION = r'''
         host: 
             description: FQDN of the target host 
             required: true
+            env:
+                - name: DNAC_HOST
         dnac_version:
             description: DNAC PythonSDK requires a supported DNAC version key
             required: true
         username: 
             description: user credential for target system 
             required: true
+            env:
+                - name: DNAC_USERNAME
         password: 
             description: user pass for the target system
             required: true
+            env:
+                - name: DNAC_PASSWORD
         validate_certs: 
             description: certificate validation
             required: false
@@ -45,6 +52,18 @@ DOCUMENTATION = r'''
         api_record_limit:
             description: DNAC API calls return maximum of <api_record_limit> records per invocation. Defaults to 500 records
             required: true
+        hostname_filter:
+            description: DNAC search query based on hostname
+            required: false
+        device_family:
+            description: DNAC device family
+            required: false
+            default: 
+                - Switches and Hubs
+                - Routers
+        location_name:
+            descriotion: DNAC location name
+            required: false
 '''
 
 EXAMPLES = r'''
@@ -56,7 +75,7 @@ EXAMPLES = r'''
 from ansible.errors import AnsibleError, AnsibleParserError
 from ansible.module_utils._text import to_bytes, to_native
 from ansible.parsing.utils.addresses import parse_address
-from ansible.plugins.inventory import BaseInventoryPlugin
+from ansible.plugins.inventory import BaseInventoryPlugin, Constructable
 
 import json
 import sys
@@ -69,7 +88,7 @@ try:
 except ImportError as e:
     raise AnsibleError('Python requests module is required for this plugin. Error: %s' % to_native(e))
 
-class InventoryModule(BaseInventoryPlugin):
+class InventoryModule(BaseInventoryPlugin, Constructable):
 
     NAME = 'dna_center'
 
@@ -85,6 +104,9 @@ class InventoryModule(BaseInventoryPlugin):
         self.use_dnac_mgmt_int = None
         self.toplevel = None
         self.api_record_limit = 500
+        self.hostname_filter = None
+        self.device_family = None
+        self.location_name = None
         
         # global attributes 
         self._site_list = None
@@ -131,9 +153,12 @@ class InventoryModule(BaseInventoryPlugin):
             # beginning with index of '1'
             start_index = offset * self.api_record_limit + 1
             try:
-                inventory_results = (self._dnac_api.devices.get_network_device_by_pagination_range(
-                    records_to_return=self.api_record_limit, 
-                    start_index=start_index)).response
+                inventory_results = (self._dnac_api.devices.get_device_list(
+                    limit=self.api_record_limit, 
+                    offset=start_index,
+                    hostname=self.hostname_filter,
+                    family=self.device_family,
+                    location_name=self.location_name).response)
             except ApiError as e:
                 raise AnsibleParserError('Getting device inventory failed:  %s' % to_native(e))
 
@@ -162,7 +187,8 @@ class InventoryModule(BaseInventoryPlugin):
                     'reachabilityStatus': host['reachabilityStatus'],
                     'role': host['role'],
                     'serialNumber': host['serialNumber'].split(', '),
-                    'series': host['series']
+                    'series': host['series'],
+                    'host_data': host
                 })
                 host_list.append(host_dict)
         
@@ -269,32 +295,40 @@ class InventoryModule(BaseInventoryPlugin):
         for h in self._host_list: 
             site_name = self._get_member_site( h['id'] )
             if site_name:
-                self.inventory.add_host(h['hostname'], group=site_name)
+                host_name = self.inventory.add_host(h['hostname'], group=site_name)
                 
                 #  add variables to the hosts
                 if self.use_dnac_mgmt_int:
-                    self.inventory.set_variable(h['hostname'],'ansible_host',h['managementIpAddress'])
+                    self.inventory.set_variable(host_name,'ansible_host',h['managementIpAddress'])
 
-                self.inventory.set_variable(h['hostname'], 'os', h['os'])
-                self.inventory.set_variable(h['hostname'], 'version', h['version'])
-                self.inventory.set_variable(h['hostname'], 'reachability_status', h['reachabilityStatus'])
-                self.inventory.set_variable(h['hostname'], 'serial_number', h['serialNumber'])
-                self.inventory.set_variable(h['hostname'], 'hw_type', h['series'])
+                self.inventory.set_variable(host_name, 'os', h['os'])
+                self.inventory.set_variable(host_name, 'version', h['version'])
+                self.inventory.set_variable(host_name, 'reachability_status', h['reachabilityStatus'])
+                self.inventory.set_variable(host_name, 'serial_number', h['serialNumber'])
+                self.inventory.set_variable(host_name, 'hw_type', h['series'])
                 # DNAC API calls operate on id of each managed element
-                self.inventory.set_variable(h['hostname'], 'id', h['id'])
+                self.inventory.set_variable(host_name, 'id', h['id'])
+                self.inventory.set_variable(host_name, 'site', site_name)
+                self.inventory.set_variable(host_name, 'host_data', h['host_data'])
 
                 if h['os'].lower() in ['ios', 'ios-xe', 'unified ap']:
-                    self.inventory.set_variable(h['hostname'], 'ansible_network_os', 'ios')
-                    self.inventory.set_variable(h['hostname'], 'ansible_connection', 'network_cli')
-                    self.inventory.set_variable(h['hostname'], 'ansible_become', 'yes')
-                    self.inventory.set_variable(h['hostname'], 'ansible_become_method', 'enable')
+                    self.inventory.set_variable(host_name, 'ansible_network_os', 'ios')
+                    self.inventory.set_variable(host_name, 'ansible_connection', 'network_cli')
+                    self.inventory.set_variable(host_name, 'ansible_become', 'yes')
+                    self.inventory.set_variable(host_name, 'ansible_become_method', 'enable')
                 elif h['os'].lower() in ['nxos','nx-os']:
-                    self.inventory.set_variable(h['hostname'], 'ansible_network_os', 'nxos')
-                    self.inventory.set_variable(h['hostname'], 'ansible_connection', 'network_cli')
-                    self.inventory.set_variable(h['hostname'], 'ansible_become', 'yes')
-                    self.inventory.set_variable(h['hostname'], 'ansible_become_method', 'enable')
+                    self.inventory.set_variable(host_name, 'ansible_network_os', 'nxos')
+                    self.inventory.set_variable(host_name, 'ansible_connection', 'network_cli')
+                    self.inventory.set_variable(host_name, 'ansible_become', 'yes')
+                    self.inventory.set_variable(host_name, 'ansible_become_method', 'enable')
+            
+                self._set_composite_vars(self.get_option('compose'), self.inventory.get_host(host_name).get_vars(), host_name, self.strict)
+                self._add_host_to_composed_groups(self.get_option('groups'), dict(), host_name, self.strict)
+                self._add_host_to_keyed_groups(self.get_option('keyed_groups'), dict(), host_name, self.strict)
             else:
                 raise AnsibleError('no site name found for host: {} with site_id {}'.format(h['id'], self._site_list))
+
+
 
 
     def verify_file(self, path):
@@ -326,6 +360,10 @@ class InventoryModule(BaseInventoryPlugin):
             self.validate_certs = self.get_option('validate_certs')
             self.toplevel = self.get_option('toplevel')
             self.api_record_limit = self.get_option('api_record_limit')
+            self.strict = self.get_option('strict')
+            self.hostname_filter = self.get_option('hostname_filter')
+            self.device_family = self.get_option('device_family')
+            self.location_name = self.get_option('location_name')
         except Exception as e: 
             raise AnsibleParserError('getting options failed:  %s' % to_native(e))
 
@@ -342,4 +380,3 @@ class InventoryModule(BaseInventoryPlugin):
         # Add the hosts to the inventory 
         self._get_hosts()
         self._add_hosts()
-
