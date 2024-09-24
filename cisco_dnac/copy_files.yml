@@ -1,8 +1,13 @@
 ---
-- name: Clone a Repo to EE
-  shell:
-    cmd: "git clone http://gitea:gitea@ansible-1:3000/gitea/network-demos-repo.git"
-    chdir: /tmp/
+- name: Retrieve a repository from a distant location and make it available to the local EE
+  ansible.scm.git_retrieve:
+        origin:
+          url: "http://gitea:gitea@ansible-1:3000/gitea/network-demos-repo.git"
+        parent_directory: /tmp/
+        branch:
+          name: "master"
+          duplicate_detection: no
+  register: repository
   when: inventory_hostname in groups['dnac_servers']
   delegate_to: localhost
 
