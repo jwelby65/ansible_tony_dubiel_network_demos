@@ -99,7 +99,7 @@ ok: [dnac_server] => {
 * AAP is an alternative to the GUI for configuring DNAC
 * AAP can access device configs, telemetry and other data directly from DNAC
 * Easy AAP workflows to extend DNAC capabilites to other applications. (SNOW, IPAM, Compliance)
-* Automate devices directly in AAP using the Ansible Dynamic inventory source plugin from DNAC for devices. 
+* Automate devices directly in AAP using the Ansible Dynamic inventory source plugin from DNAC for devices. https://github.com/RedHatGov/ansible-dnac-inventory-plugin/tree/master
 
 ## Return to Demo Menu
  - [Menu of Demos](../README.md)
