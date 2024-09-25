@@ -44,23 +44,29 @@ Step 2: Paste in this configuration
 
 ~~~
 conf t
+feature port-security
 vlan 199
 name vl_199
-vlan 100
-name vl_100
+vlan 101
+name vl_101
 
 interface ethernet 1/6 , ethernet 1/8 , ethernet 1/12 , ethernet 1/14 , ethernet 1/24
+no sw
 sw
 sw mode trunk
 sw trunk native vlan 199
 description trunk port
 
 interface ethernet 1/7, ethernet 1/9, ethernet 1/11 , ethernet 1/15 , ethernet 1/25
+no sw
 sw
 sw mode access
-sw access vl 100
+sw access vl 101
 description access port
+sw port-security violation restrict 
+sw port-security mac-address sticky
 end
+
 
 Step 3: Launch the "Network-Brownfield-Config-Ports" job template 
 Observe how the ansible_facts with network resource modules and selectattr filters can match on specific keys. 
