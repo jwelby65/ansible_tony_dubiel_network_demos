@@ -15,14 +15,14 @@ https://netbox-demo.netboxlabs.com/ user=admin pass=admin
 # Netbox
 
 [Table of Contents](#table-of-contents)
-- [Step 1 - Netbox Demo Server](#step-1-netbox-demo-server)
-- [Step 2 - Network-Netbox-Setup Job Template](#step-2-network-netbox-setup-job-template)
-- [Step 3 - Review the Netbox GUI](#step-3-review-the-netbox-gui)
-- [Step 4 - Add the API Token](#step-4-add-the-api-token)
-- [Step 5 - Review the Netbox Inventory on AAP](#step-5-review-the-netbox-inventory-on-aap)
-- [Step 6 - Launch the Network-Netbox-Facts job-template](#step-6-launch-the-network-netbox-facts-job-template)
-- [Step 7 - Launch the Network-Netbox-Compare-Configs job-template](#step-7-)
-- [Step 8 - Verify Config drift checks by changing the config on rtr1](#step-8-)
+- [Step 1 - Netbox Demo Server](#step-1---netbox-demo-server)
+- [Step 2 - Network-Netbox-Setup Job Template](#step-2-network---netbox-setup-job-template)
+- [Step 3 - Review the Netbox GUI](#step-3---review-the-netbox-gui)
+- [Step 4 - Add the API Token](#step-4---add-the-api-token)
+- [Step 5 - Review the Netbox Inventory on AAP](#step-5---review-the-netbox-inventory-on-aap)
+- [Step 6 - Launch the Network-Netbox-Facts job-template](#step-6---launch-the-network-netbox-facts-job-template)
+- [Step 7 - Launch the Network-Netbox-Compare-Configs job-template](#step-7---launch-the-network-netbox-compare-configs-job-template)
+- [Step 8 - Verify Config drift checks by changing the config on rtr1](#step-8---verify-config-drift-checks-by-changing-the-config-on-rtr1)
 
 ## Objective
 To integrate Ansible with Netbox as a single source of truth (SSOT)

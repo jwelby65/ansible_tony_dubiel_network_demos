@@ -4,10 +4,10 @@
 # Cisco DNAC "Catalyst Center"
 
 ## Table of Contents
-- [Step 1 - Review DNAC GUI](#step-1-review-dnac-gui)
-- [Step 2 - DNAC-Config-Retrieve job-template](#step-2-using-the-terminal)
-- [Step 3 - Review Backups](#step-3-review-backups)
-- [Step 4 - Dnac-Compliance job-template ](#step-4-dnac-compliance-job-template)
+- [Step 1 - Review DNAC GUI](#step-1---review-dnac-gui)
+- [Step 2 - DNAC-Config-Retrieve job-template](#step-2---using-the-terminal)
+- [Step 3 - Review Backups](#step-3---review-backups)
+- [Step 4 - Dnac-Compliance job-template ](#step-4---dnac-compliance-job-template)
 
 # Summary of steps
 1. Review the Current Cisco Devnet Always On DNAC Network Device Inventory 

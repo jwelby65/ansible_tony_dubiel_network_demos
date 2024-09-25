@@ -26,17 +26,17 @@ https://play.instruqt.com/embed/redhat/tracks/getting-started-servicenow-automat
 # Network SNOW 
 ## Incidents
 [Table of Contents](#table-of-contents)
-- [Step 1 - SNOW user/pass](#step-1-snow-user/pass)
-- [Step 2 - Collect user/pass](#step-2-collect-user/pass)
-- [Step 3 - Launch the Network-ServiceNow-Workflow Template ](#step-3-launch-the-network-servicenow-workflow-template)
-- [Step 4 - Note the Workflow job-ID](#step-4-note-the-workflow-job-ID)
-- [Step 5 - SNOW incident](#step-5-snow-incident)
-- [Step 6 - Launch the Snow fix job-template](#step-6-launch-the-snow-fix-job-template)
-- [Step 7 - Review the Snow fix job-template](#step-7-review-the-Snow-fix-job-template)
-- [Step 8 - Verify the completed Snow Workflow template](#step-8-verify-the-completed-snow-workflow-template)
-- [Step 9 - Verify the SNOW Closed Incident in the Task](#step-9-verify-the-snow-closed-incident-in-the-task)
-- [Step 10 - Verify the SNOW Closed Incident in the SNOW GUI](#step-10-verify-the-snow-closed-incident-in-the-snow-gui)
-- [Step 11 - Verify the login banner on rtr1](step-11-verify-the-login-banner-on-rtr1)
+- [Step 1 - SNOW user/pass](#step-1---snow-user/pass)
+- [Step 2 - Collect user/pass](#step-2---collect-user/pass)
+- [Step 3 - Launch the Network-ServiceNow-Workflow Template ](#step-3---launch-the-network-servicenow-workflow-template)
+- [Step 4 - Note the Workflow job-ID](#step-4---note-the-workflow-job-ID)
+- [Step 5 - SNOW incident](#step-5---snow-incident)
+- [Step 6 - Launch the Snow fix job-template](#step-6---launch-the-snow-fix-job-template)
+- [Step 7 - Review the Snow fix job-template](#step-7---review-the-Snow-fix-job-template)
+- [Step 8 - Verify the completed Snow Workflow template](#step-8---verify-the-completed-snow-workflow-template)
+- [Step 9 - Verify the SNOW Closed Incident in the Task](#step-9---verify-the-snow-closed-incident-in-the-task)
+- [Step 10 - Verify the SNOW Closed Incident in the SNOW GUI](#step-10---verify-the-snow-closed-incident-in-the-snow-gui)
+- [Step 11 - Verify the login banner on rtr1](step-11---verify-the-login-banner-on-rtr1)
 
 ## CMDB and Dynamic Inventory
 [Table of Contents](#table-of-contents)

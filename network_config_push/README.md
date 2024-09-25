@@ -12,12 +12,11 @@ This needs to be completed
 # Network Config Push
 
 [Table of Contents](#table-of-contents)
-- [Step 1 - Review Host_vars](#step-1-review-host_vars)
-- [Step 2 - Uncomment Configs](#step-3-uncomment-configs)
-- [Step 3 - Network-Config-Push-Workflow](#step-1-network-config-push-workflow)
-- [Step 4 - Review Outputs](#step-4-review-outputs)
-- [Step 5 - Optional Persist](#step-5-optional-persist)
-
+- [Step 1 - Review Host_vars](#step-1---review-host_vars)
+- [Step 2 - Uncomment Configs](#step-2---uncomment-configs)
+- [Step 3 - Network-Config-Push-Workflow](#step-3---network-config-push-workflow)
+- [Step 4 - Review Outputs](#step-4---review-outputs)
+- [Step 5 - Optional Persist](#step-5---optional-persist)
 
 ## Objective
 To demonstrate how to push a configuration to a Cisco router that is joining an existing tunnel based topology. The YAML host_var configuration files are provide for you. See step 5 to learn how to collect the configurations from a brownfield device.

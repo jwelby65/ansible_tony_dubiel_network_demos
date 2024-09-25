@@ -14,14 +14,13 @@
 # Network Compliance Dashboard
 
   [Table of Contents](#table-of-contents)
-  - [Step 1 - Job-templates](#step-1---job-templates)
-  - [Step 1 - Run the Network-Config](#step-2-run-the-network-config)
-  - [Step 2 - Run the Network-Compliance-Dashboard](#step-3-run-the-network-compliance-dashboard)
-  - [Step 4 - Display the Dashboard](#step-4-display-the-dashboard)
-  - [Step 5 - Review the files for the Dashboard](#step-5-review-the-files-for-the-dashboard)
-  - [Step 7 - Change the Variables](#step-6-change-the-variables)
-  - [Step 8 - Run again](#step-8-run-again)
-  - [Step 9 - Optional Challenge](#step-9-optional-challenge)
+  - [Step 1 - Run the Network-Config](#step-2---run-the-network-config)
+  - [Step 2 - Run the Network-Compliance-Dashboard](#step-2---run-the-network-compliance-dashboard)
+  - [Step 3 - Display the Dashboard](#step-3---display-the-dashboard)
+  - [Step 4 - Review the files for the Dashboard](#step-4---review-the-files-for-the-dashboard)
+  - [Step 5 - Change the Variables](#step-5---change-the-variables)
+  - [Step 6 - Run again](#step-6---run-again)
+  - [Step 7 - Optional Challenge](#step-7---optional-challenge)
 
 ## Objective
 Create a web based compliance dashboard and update changes using Ansible. 
@@ -107,7 +106,7 @@ that are included:
         name: "../roles/build_report_container"
 ~~~
 
-### Step 7 - Change the Variables
+### Step 5 - Change the Variables
 The variables for the desired configs can be changed by running the solution. The solution changes the network_report.yml playbook to the a file with updated variables. Edit and launch the Network-Compliance-Dashboard after revising. It's easier to navigate, if you backspace in the playbook rearch field . See below..
 
 ![solution](../images/dashsolution.png)
@@ -121,14 +120,14 @@ desired_snmp: "student1"
 desired_logging_host: "192.168.0.1"
 ~~~
 
-### Step 7 - Run again
+### Step 6 - Run again
 Run the `Network-Compliance-Dashboard` job-template and reload the dashboard tab on your browser.
 * Note, at this point no red highlights are displayed because all configurations are compliant.
 - note the url-ip address for the dashboard in the job output.
 
 ![Dash](../images/dash2.png)
 
-### Step 8 - Optional Challenge
+### Step 7 - Optional Challenge
 Create a schedule in the AAP controller to run the Network-Compliance-Dashboard job-template periodically. 
 
 1. Add a schedule to the Network-Compliance-Dashboard job-template

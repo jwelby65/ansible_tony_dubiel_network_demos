@@ -11,12 +11,12 @@
 # Network Upgrade as Code
 
 [Table of Contents](#table-of-contents)
-- [Step 1 - Install gdown](#step-1-install-gdown)
-- [Step 2 - Download Images](#step-2-download-images)
-- [Step 3 - Run the staging job template](step-3-run-the-staging-job-template)
-- [Step 4 - Move Images](step-3-move-images)
-- [Step 5 - Run the Demo](#step-4-run-the-demo)
-- [Step 6 - Review the Network-Upgrade-Upgrade](#step-5-review-the-network-upgrade-upgrade)
+- [Step 1 - Install gdown](#step-1---install-gdown)
+- [Step 2 - Download Images](#step-2---download-images)
+- [Step 3 - Run the Network-Upgrade-Workflow](#step-3---run-the-network-upgrade-workflow)
+- [Step 4 - Move Image](#step-4---move-image)
+- [Step 5 - Return to the Workflow](#step-5---return-to-the-workflow)
+- [Step 6 - Review the Network-Upgrade-Upgrade Job-Template output](#step-6---review-the-network-upgrade-upgrade-job-template-output)
 
 ## Objective
 To stage firmware images and upgrade network devices with Ansible. Please note it takes several minutes to both stage files and upgrade.   

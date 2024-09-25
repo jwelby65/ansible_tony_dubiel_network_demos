@@ -15,10 +15,9 @@
 [Table of Contents](#table-of-contents)
 - [Step 1 - Launch the Workflow Template ](#step-1-launch-the-workflow-template)
 - [Step 2 - Note the Workflow job-ID](#step-2-note-the-workflow-job-ID)
-- Step 3 - Review the Network-Cisco-Ise-Groups job-template output (#step-3-Review the Network-Cisco-Ise-Groups job-template output)
-- Step 4 - Review the Network-Cisco-Ise-Network-Devices job-template output
-- Step 5 - Review the Network-Cisco-Ise-Endpoints job-template output
-- Key Takeaways
+- [Step 3 - Review the Network-Cisco-Ise-Groups job-template output](#step-3---review-the-network-cisco-ise-groups-job-template-output)
+- [Step 4 - Review the Network-Cisco-Ise-Network-Devices job-template output](#step-4---review-the-network-cisco-ise-network-devices-job-template-output)
+- [Step 5 - Review the Network-Cisco-Ise-Endpoints job-template output](#step-5---review-the-network-cisco-ise-endpoints-job-template-output)
 
 ## Objective
 To integrate Ansible workflows with the ISE to glean endpoint and device configuration state info.

@@ -14,8 +14,11 @@
 # Network Backups GIT
 
 [Table of Contents](#table-of-contents)
-- [Step 1 - Collect Backup Configurations](#step-1---credential)
-- [Step 2 - Review](#step-2---job-template)
+- [Step 1 - Collect Backup Configurations](#step-1---collect-backup-configurations)
+- [Step 2 - Review Branches](#step-2---review-branches)
+- [Step 3 -  Launch the Network-Intended Job-template](#step-3---launch-the-network-intended-job-template)
+- [Step 4 - Launch the Network-Intended Job-template](#step-4---launch-the-network-restore-job-template)
+- [Step 5 - Inspect the rtr1 stdout-json output](#step-5---inspect-the-rtr1-stdout-json-output)
 
 ## Objective
 To enable multi-vendor router configuration backups to Gitea and subsequently the restoral of them as needed. We will also explore managing configuration drift in this demo.

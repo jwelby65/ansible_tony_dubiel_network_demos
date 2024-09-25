@@ -18,10 +18,10 @@
 # Scoped Configuration Management with Validated Content (Roles)
 
 [Table of Contents](#table-of-contents)
-- [Step 1 - Persist](#step-1-persist)
-- [Step 2 - Deploy](#step-2-deploy)
-- [Step 3 - Detect](#step-3-detect)
-- [Step 4 - Remediate](#step-4-remediate)
+- [Step 1 - Persist](#step-1---persist)
+- [Step 2 - Deploy](#step-2---deploy)
+- [Step 3 - Detect](#step-3---detect)
+- [Step 4 - Remediate](#step-4---remediate)
 
 ## Objective
 Launch `job-templates` that use playbooks developed with `validated content` for networks. The main use case is to establish a single `source of truth` for your network environment. The validated content will allow you to gather facts from brownfield devices to simplify creating a single source of truth mapped to the `inventory host_vars`. With a SSOT in mind, we can easily manage `configuration drift` and accept or remediate changes using intelligent roles from th validated content for networks collection.
@@ -99,7 +99,7 @@ networks:
 ~~~ 
 
 2. Complete the git steps for your change. You must save, commit the file in the VSCode IDE and "sync" push to gitea after fixing the file.
-![Save](../../images/save_commit.png)
+![Save](../images/save_commit.png)
 
 or update from the terminal
 ~~~
