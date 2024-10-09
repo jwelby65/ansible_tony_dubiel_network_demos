@@ -112,11 +112,17 @@ For the below demos insure you are always using files from /home/student/network
 # Getting Started
 
 ## Summary of steps
-The following steps only take a few minutes to prep all the demos.
-1. wget https://gitlab.com/redhatautomation/network_demos/-/raw/main/gitea/gitea.yml
-2. ansible-navigator run -m stdout gitea.yml
-3. setup VSCode for git
-4. Add your student pod password and run the following command from `network-demos-repo/`
+The following steps only take a few minutes to prep all the demos. Please scroll down further for more detailed steps and screen shots.
+1. Open a CLI terminal in VSCode 
+~~~ 
+wget https://gitlab.com/redhatautomation/multi-vendor-network-workshop/-/raw/main/gitea/gitea.yml
+~~~
+2. Run the gitea.yml palybook
+~~~
+ansible-navigator run -m stdout gitea.yml
+~~~
+3. setup VSCode for git (open the file explorer to `network-demos-repo/`)
+4. From the VSCode terminal - Add your student pod password and run the following command from the `network-demos-repo/` directory
 ~~~
  ansible-navigator run controller_as_code/setup.yml --eei registry.gitlab.com/redhatautomation/validated-network-ee:latest -m stdout -e "username=gitea git_password=gitea password=<replace-with-lab-student-password>"
 ~~~
