@@ -115,7 +115,7 @@ For the below demos insure you are always using files from /home/student/network
 The following steps only take a few minutes to prep all the demos. Please scroll down further for more detailed steps and screen shots.
 1. Open a CLI terminal in VSCode 
 ~~~ 
-wget https://gitlab.com/redhatautomation/multi-vendor-network-workshop/-/raw/main/gitea/gitea.yml
+wget https://gitlab.com/redhatautomation/network_demos/-/raw/main/gitea/gitea.yml
 ~~~
 2. Run the gitea.yml palybook
 ~~~
