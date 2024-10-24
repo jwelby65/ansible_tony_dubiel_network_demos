@@ -38,3 +38,5 @@ sho crypto pki certificates verbose
 Update the number of date variable attributes - done - check
 Add the CA credential to the juniper 
 
+## Return to Demo Menu
+ - [Menu of Demos](../README.md)
