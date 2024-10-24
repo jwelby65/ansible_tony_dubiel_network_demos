@@ -361,7 +361,7 @@ logging snmp-trap warnings
 logging host 1.1.1.2
 logging host 1.1.1.3
 ~~~
-Simular commands can be ran on the Arista and Juniper routers.
+Similar commands can be ran on the Arista and Juniper routers.
 
 ### Step 3 - Run the Workflow with Stig 
 Remove the following configuration to test the Stig-ios.

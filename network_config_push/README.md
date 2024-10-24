@@ -96,14 +96,14 @@ ok: [rtr1] => {
 }
 ~~~
 ### Step 5 - Optional Persist
-Explore the persist operation from the following demo to learn how to gather an native confgiuration from a brownfield device and convert it to YAML host_var files.
+Explore the persist operation from the following demo to learn how to gather an native configuration from a brownfield device and convert it to YAML host_var files.
 
 - [Scoped Configuration Management](scoped_configuration_management/README.md)
 
 # Key Takeaways
-* Self service and Workflow make it easy to orchestrate multipl playbooks in a simple approach
-* Resource modules provide declaritive intent, state, and builtin diffs. 
+* Self service and Workflow make it easy to orchestrate multiple playbooks in a simple approach
+* Resource modules provide declarative intent, state, and builtin diffs. 
 * Jinja2 templates are useful for configurations not yet covered by resource modules.
-* Validated content makes it easy to gather configs from existing decvices to automate subsequent changes.
+* Validated content makes it easy to gather configs from existing devices to automate subsequent changes.
 ## Return to Demo Menu
  - [Menu of Demos](../README.md)

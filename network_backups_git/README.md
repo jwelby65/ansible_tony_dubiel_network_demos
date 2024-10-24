@@ -21,7 +21,7 @@
 - [Step 5 - Inspect the rtr1 stdout-json output](#step-5---inspect-the-rtr1-stdout-json-output)
 
 ## Objective
-To enable multi-vendor router configuration backups to Gitea and subsequently the restoral of them as needed. We will also explore managing configuration drift in this demo.
+To enable multi-vendor router configuration backups to Gitea and subsequently the restorals of them as needed. We will also explore managing configuration drift in this demo.
 
 ## Overview
 This demo uses the ansible.scm collection and the network.backup role from Validated Content `network.backup` to backup router configurations to git branches in Gitea. Additionally we will check for configuration drift and restore configurations when appropriate.
@@ -42,7 +42,7 @@ changed: [localhost]
 ```
 TASK [Network Backup and Resource Manager] *************************************
 ```
-`The following tasks are run using the network.backup.run role. Note that the tasks are accessed from the path (/usr/share/ansible/collections/ansible_collections/network/backup/roles/). This path refers to the validated collection that was installed into the execuion environment.`
+`The following tasks are run using the network.backup.run role. Note that the tasks are accessed from the path (/usr/share/ansible/collections/ansible_collections/network/backup/roles/). This path refers to the validated collection that was installed into the execution environment.`
 ```
 TASK [network.backup.run : Include tasks] **************************************
 included: /usr/share/ansible/collections/ansible_collections/network/backup/roles/run/includes/validation.yaml for rtr1, rtr2, rtr4, rtr3
@@ -173,7 +173,7 @@ $ git checkout main
 - [Step 3 -  Launch the Network-Intended Job-template](#launch-the-network-intended-job-template)
 
 ## Overview
-In this portion of the demo we have a backup file(s) saved for each router in the Gitea repository. We will now make a change to some of the same routers using out of band OOB management and the CLI to demonstrate configuration drift. By using the saved router configurations from a particular branch we can detect that the router configuraion has drifted away from our single source of truth as understood by Ansible.
+In this portion of the demo we have a backup file(s) saved for each router in the Gitea repository. We will now make a change to some of the same routers using out of band OOB management and the CLI to demonstrate configuration drift. By using the saved router configurations from a particular branch we can detect that the router configuration has drifted away from our single source of truth as understood by Ansible.
 
 
 ### Step 1 - Modify the Routers
@@ -232,7 +232,7 @@ Access the AAP Controller.
 Upon lauching the job-template the self service survey will prompt for information.
 
 ![survey](../images/survey1.png)
-1. Select the branch from the dropdown. There will be multipl choices, if you have ran the Network Backups Job Template more than once.Do not select the master branch because it contains no backup files. Normally the latest backup branch is the selection just above the master branch. This can be verified with the Gitea webpage. You must also slect the groups of devices to run the config drift check against. Go ahead and select all three eventhough we didn't modify the arista devices.
+1. Select the branch from the dropdown. There will be multiple choices, if you have ran the Network Backups Job Template more than once.Do not select the master branch because it contains no backup files. Normally the latest backup branch is the selection just above the master branch. This can be verified with the Gitea webpage. You must also select the groups of devices to run the config drift check against. Go ahead and select all three even though we didn't modify the arista devices.
 
  ![survey](../images/survey2.png)
 
@@ -286,7 +286,7 @@ ec2-user@oooops>
 - [Step 2 - Inspect the rtr1 stdout/json output](#inspect-the-rtr1-stdout/json-output)
 
 ## Overview
-In this portion of the demo we have a backup file(s) saved for each router in the Gitea repository. We will now run the Network Restore job-template and select the same backup branch from the previous "Network Intended" job. This will render a buckup restore by merging the backup file to the group/device(s) that were detected to have confgiuration drift (DIFF).
+In this portion of the demo we have a backup file(s) saved for each router in the Gitea repository. We will now run the Network Restore job-template and select the same backup branch from the previous "Network Intended" job. This will render a backup restore by merging the backup file to the group/device(s) that were detected to have configuration drift (DIFF).
 
 ### Step 1 - Launch the Network-Restore Job-template
 Ensure that you select the same backup branch as used in the "Network Intended" steps.
@@ -310,7 +310,7 @@ rtr3                       : ok=1    changed=1    unreachable=0    failed=0    s
 rtr4                       : ok=1    changed=0    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   
 ~~~
 
-This time the restore.yml playbook is configured to push the config backup files to change `overwrite` the configurations with the remote devices. As mentioned previosly no changes are needed for the arista routers (rtr2, rtr4)
+This time the restore.yml playbook is configured to push the config backup files to change `overwrite` the configurations with the remote devices. As mentioned previously no changes are needed for the arista routers (rtr2, rtr4)
 
 ### Step 1 - Inspect the rtr1 stdout/json output
 ![changed](../images/changed.png)
@@ -321,7 +321,7 @@ Optional: make a change to rtr2 and rtr4 for the Arista routers and rerun the Ne
 
 # Key Takeaways
 * The network.backup.run validated role backups router configs to Git using branches.
-* The role uses remote SCM parameters, if more flexibility is needded than adjust git parameters dirrectly from the ansible.scm collection (we did the latter)
+* The role uses remote SCM parameters, if more flexibility is needed than adjust git parameters directly from the ansible.scm collection (we did the latter)
 * Each branch of backups can be used as an intended config or for restoral purposes.
 * The intended config compares diffs between the chosen backup and the device's running configuration.
 * When configuration drift (diff) is detected, then a backup configuration can be pushed back to the device for a configuration overwrite to restore.

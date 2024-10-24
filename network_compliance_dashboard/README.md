@@ -107,7 +107,7 @@ that are included:
 ~~~
 
 ### Step 5 - Change the Variables
-The variables for the desired configs can be changed by running the solution. The solution changes the network_report.yml playbook to the a file with updated variables. Edit and launch the Network-Compliance-Dashboard after revising. It's easier to navigate, if you backspace in the playbook rearch field . See below..
+The variables for the desired configs can be changed by running the solution. The solution changes the network_report.yml playbook to the a file with updated variables. Edit and launch the Network-Compliance-Dashboard after revising. It's easier to navigate, if you backspace in the playbook search field . See below..
 
 ![solution](../images/dashsolution.png)
 
@@ -139,7 +139,7 @@ Create a schedule in the AAP controller to run the Network-Compliance-Dashboard 
 3. Validate that the schedule for the `dash` is added to the list of schedules.
 ![Schedule3](../images/schedule3.png)
 
-4. Wait (the few minutes) and then check the jobs output to validate the schedule ran the Network-Compliance-Dashboard job-template twice sucessfully. 
+4. Wait (the few minutes) and then check the jobs output to validate the schedule ran the Network-Compliance-Dashboard job-template twice successfully. 
 
 ![Schedule3](../images/schedule4.png)
 

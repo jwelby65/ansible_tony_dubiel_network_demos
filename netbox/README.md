@@ -43,7 +43,7 @@ Launch the Network-Netbox-Setup Job Template to configure a device and settings 
 One of the configs we are pushing into Netbox is a jinja2 template. Optionally you can create jinja2 templates in Netbox directly. In this demo we are using the netbox collection to configure Netbox from Ansible. 
 In either case, jinja2 templates will have many variables that map to the Netbox device configurations in the database. For this demo, we are simply looking for the Netbox device-name to define the hostname for rtr1. These templates are used in Netbox to render configs on devices. When using Ansible to deploy/render device changes, it's important to first check for configuration drift between the running device and the Netbox config/template.
 
-jinja2 snipit:
+jinja2 snippet:
 ~~~
  version 17.6
             service timestamps debug datetime msec
@@ -92,12 +92,12 @@ Access the jinja2 template from Netbox
 ### Step 8 - Verify Config drift checks 
 Verify Config drift checks by changing the config on rtr1 and relaunching the Network-Netbox-Compare-Configs job-template
 
-* For example, add a new loopback 100 or something simular to simulate an out-of-band (OOB) change. 
+* For example, add a new loopback 100 or something similar to simulate an out-of-band (OOB) change. 
 
 # Key Takeaways
 * Configure Netbox with AAP as an alternative to the GUI
 * Use Netbox as a dynamic inventory source for Ansible
-* Comapare Netbox device configs as a source of truth for config drift.
+* Compare Netbox device configs as a source of truth for config drift.
 *
 ## Return to Demo Menu
  - [Menu of Demos](../README.md)

@@ -8,7 +8,7 @@
 2. If not already done, configure a project for EDA in the AAP controller https://gitlab.com/redhatautomation/no_shut_eda_cisco.git to access playbooks for the job-templates
 3. If not already done, configure a project for EDA in the EDA controller https://gitlab.com/redhatautomation/no_shut_eda_cisco.git to access rulebooks for the rule activations
 4. Ensure you add the password for the ServiceNow to the Network-EDA-Secondary job template.
-5. Ensure zookeeper and kafka are runing in your environement
+5. Ensure zookeeper and kafka are running in your environment
 6. Ensure telegraf is running in your environment
 7. Create and or activate the rulebook activation in the EDA controller
 8. Launch the Network-Backup-Git job template to backup you RHDP configs to rollback to later if needed.

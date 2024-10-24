@@ -3,7 +3,7 @@
  - [Menu of Demos](../README.md)
 
 ## Brownfield Resource Modules
-This Demo requires acces to the NXOS always on router in Cisco Devnet
+This Demo requires access to the NXOS always on router in Cisco Devnet
 
 Host	              	
 sbx-nxos-mgmt.cisco.com	
@@ -67,7 +67,7 @@ This will run the deploy.yml playbook to add the change
 #### Main Points
 Examine the `5-brownfield_switches_resource_modules/checkports.yml playbook
 
-* gather_network_resources: Possible values for this argument include all and the resources like interfaces, vlans etc. Can specify a list of values to include a larger subset. In this exercise weuse  ‘interfaces’,and ‘l2_interfaces’.
+* gather_network_resources: Possible values for this argument include all and the resources like interfaces, vlans etc. Can specify a list of values to include a larger subset. In this exercise we use  ‘interfaces’,and ‘l2_interfaces’.
 * selectattr: filters a sequence of objects based on attributes of the objects in the list.
 * map: applies a filter on a sequence of objects or to look up an attribute. This is useful when you have lists of objects but you are interested in only a certain value.
 
@@ -118,7 +118,7 @@ Observe how the ansible_facts with network resource modules can gather the confi
 #### Output
 This playbook will provide the following output
 
-* A list of interfaces for descritptions that match 'access port'
+* A list of interfaces for descriptions that match 'access port'
 * A list of interfaces for descriptions that match 'trunk port'
 * A list of interfaces that have trunk and native vlan 199 configured
 * A list of interfaces that have access vlan 101 configured

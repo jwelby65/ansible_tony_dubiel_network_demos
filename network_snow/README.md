@@ -7,13 +7,13 @@
 https://play.instruqt.com/embed/redhat/tracks/getting-started-servicenow-automation?token=em_5ktpLJWtzpbqcDyM
 2. Collect the SNOW user/pass for a session
 3. Launch the `Network ServiceNow Workflow Template` and supply the SNOW User/Pass when prompted.
-4. Review Workflow Job and note the job-ID to be used for appoval. Also note the servicenow incident-ID in the output
+4. Review Workflow Job and note the job-ID to be used for approval. Also note the servicenow incident-ID in the output
 5. Access SNOW with user/pass and verify incident-ID
 6. Launch the `Network-Banner-Fix job-template` and provide the `Network ServiceNow Workflow Template` Job-ID and Banner Entry
 7. Verify completed Job-template
 8. Verify the completed  Workflow template
 9. Verify the closed incident in the Workflow
-10. Verify SNOW and search for the closed incident "ticket" using the inicident-id
+10. Verify SNOW and search for the closed incident "ticket" using the incident-id
 11. Verify the login banner on rtr1 with ssh
 
 ## CMDB and Dynamic Inventory Source with SNOW
@@ -50,7 +50,7 @@ https://play.instruqt.com/embed/redhat/tracks/getting-started-servicenow-automat
 To integrate Ansible workflows with SNOW incident tickets. Also to update the SNOW CMDB with Ansible and use SNOW ITSM as a dynamic inventory source.
 
 ## Overview
-The SNOW.ITSM collection allows Ansible to open/close incidents, change requsts and pass CMDB data to/from SNOW. In this demo we use a Workflow to check for banner compliance on a Cisco router. If the router is out of compliance a SNOW incident (ticket) is opened. The workflow includes an approval step that requires a banner entry to exist in the router before completing the workflow. THe approval can be accessed directly from the AAP controller or programmatically from an Ansible controller collection. Once completed the workflow closes the incident ticket in SNOW. 
+The SNOW.ITSM collection allows Ansible to open/close incidents, change requests and pass CMDB data to/from SNOW. In this demo we use a Workflow to check for banner compliance on a Cisco router. If the router is out of compliance a SNOW incident (ticket) is opened. The workflow includes an approval step that requires a banner entry to exist in the router before completing the workflow. THe approval can be accessed directly from the AAP controller or programmatically from an Ansible controller collection. Once completed the workflow closes the incident ticket in SNOW. 
 
 ### Step 1 - SNOW user/pass
 Launch a new instruqt lab instance instance.
@@ -75,7 +75,7 @@ After launching the Workflow template it will fail.
 {
   "msg": [
     "INC0013465",
-    "Compliance Check Failed sending to Troubleshooting Aproval Node"
+    "Compliance Check Failed sending to Troubleshooting Approval Node"
   ],
   "_ansible_verbose_always": true,
   "_ansible_no_log": null,
@@ -86,7 +86,7 @@ After launching the Workflow template it will fail.
 2. Copy the incident_ID to VSCode or somewhere else. Note, ctrl-c to copy. 
 
 ### Step 4 - Note the Workflow job-ID 
-Review the Workflow Job and note the job-ID to be used for appoval.
+Review the Workflow Job and note the job-ID to be used for approval.
 
 ![workflow_job_id](../images/approvalstep.png)
 
@@ -119,7 +119,7 @@ Review the Workflow Job and note the job-ID to be used for appoval.
 ~~~
 
 ### Step 8 - Verify the completed Snow Workflow template
-1. The ""fix job-template should programmtically accept the approval step from the Workflow-Template.
+1. The ""fix job-template should programmatically accept the approval step from the Workflow-Template.
 
 2. Review the changed task for the Troubleshoot-Approval node
 ~~~
@@ -323,7 +323,7 @@ The output from facts.yml
 # Key Takeaways
 * AAP can automatically open and close tickets in SNOW
 * AAP can update the CMDB info in SNOW
-* SNOW can launch Job Teplates and Workflows in AAP
+* SNOW can launch Job Templates and Workflows in AAP
 * SNOW can provide a dynamic inventory source for AAP
 
 ## Return to Demo Menu

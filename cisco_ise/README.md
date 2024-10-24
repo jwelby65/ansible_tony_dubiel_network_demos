@@ -23,12 +23,12 @@
 To integrate Ansible workflows with the ISE to glean endpoint and device configuration state info.
 
 ## Overview
-Cisco ISE contains configuration, posture, and policy state information. This information is directly accessable to AAP for instucture as code. Secondly, AAP is a configuration alteernative to the ISE GUI.
+Cisco ISE contains configuration, posture, and policy state information. This information is directly accessible to AAP for infrastructure as code. Secondly, AAP is a configuration alternative to the ISE GUI.
 
 ## Step 1 - Launch the Network-Cisco-ISE-Workflow 
 The following depicts the workflow visualization:
 
-![visialization](../images/ise_workflow.png)
+![visualization](../images/ise_workflow.png)
 
 This workflow includes the following job templates:
 

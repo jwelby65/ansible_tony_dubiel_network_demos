@@ -1,7 +1,7 @@
 # network_demos
 This repository includes several "ready to go" Ansible automation demos for multi-vendor networking. Please note, these demos are intended for Red Hat employees and require a RHDP reservation for an aap2-workshop-networking-automation POD https://demo.redhat.com/catalog?search=network&item=babylon-catalog-prod%2Fansiblebu.aap2-workshop-networking-automation.prod
 
-For inteterested customers, please contact your Red Hat account team for a live demo. Alternatively, youtube video links of the demos are included in each demo README file.
+For interested customers, please contact your Red Hat account team for a live demo. Alternatively, youtube video links of the demos are included in each demo README file.
 
 Upon receiving a POD environment, please scroll down directly to the `Getting Started` steps or click below.
 - [Getting Started](#getting-started)
@@ -117,7 +117,7 @@ The following steps only take a few minutes to prep all the demos. Please scroll
 ~~~ 
 wget https://gitlab.com/redhatautomation/network_demos/-/raw/main/gitea/gitea.yml
 ~~~
-2. Run the gitea.yml palybook
+2. Run the gitea.yml playbook
 ~~~
 ansible-navigator run -m stdout gitea.yml
 ~~~
@@ -210,7 +210,7 @@ Click on the files icon in the upper right corner of your Visual Studio Code win
 
 ![picture of open folder](images/open_folder.png)
 
-In the pop-up window, choose the `/home/student/netowrk-demos-repo` folder, and select `OK`.
+In the pop-up window, choose the `/home/student/network-demos-repo` folder, and select `OK`.
 
  
 ## Step 5: Controller as Code

@@ -35,14 +35,14 @@ The resource_manager role uses the `persist action` to get the facts for a given
 1. Review a job-template named `Network-Validated-Persist`.
 
 2. Review the `persist.yml` playbook located `scope_config_management/persist.yml`
-- Notice how the resource modules are listed in the `vars/resource` for the play. In turn, the resource_manager role will render a hostvars/.yml file or each resource entry. For this demo in particular, we are using shell commands the ansible.scm collection to customize saving the files to the main branch of the git repo. Alternatively, the scm parameter for the resouce_manager role could checkout and push files to a new branch each time.    
+- Notice how the resource modules are listed in the `vars/resource` for the play. In turn, the resource_manager role will render a hostvars/.yml file or each resource entry. For this demo in particular, we are using shell commands the ansible.scm collection to customize saving the files to the main branch of the git repo. Alternatively, the scm parameter for the resource_manager role could checkout and push files to a new branch each time.    
 
-- Notice that this playbook includes the role resource_manager. There is no local roles folder in this exercise. The network.base collection is installed in our execution environement container. How does ansible locate this resource_manager role that is included in a collection?
+- Notice that this playbook includes the role resource_manager. There is no local roles folder in this exercise. The network.base collection is installed in our execution environment container. How does ansible locate this resource_manager role that is included in a collection?
 ```
 ansible.builtin.include_role:
         name: resource_manager
 ```
-In the root of the ansible-network-automation-workshop-201 project directory there is an ansibl.cfg file. In this file we created a roles_path to the network.base validated collection from the EE.
+In the root of the ansible-network-automation-workshop-201 project directory there is an ansible.cfg file. In this file we created a roles_path to the network.base validated collection from the EE.
 ```
 roles_path = /usr/share/ansible/collections/ansible_collections/network/base/roles/
 ```
@@ -53,7 +53,7 @@ roles_path = /usr/share/ansible/collections/ansible_collections/network/base/rol
 ~~~
 git pull
 ~~~
-5. Verify the host_vars entries for each of the four routers in scoped_config_mangement/host_vars/` of your student-repo project.
+5. Verify the host_vars entries for each of the four routers in scoped_config_management/host_vars/` of your student-repo project.
 * Verify from VSCode
 ~~~
 [student@ansible-1 student-repo]$ ls  scoped_config_management/host_vars/
@@ -63,8 +63,8 @@ rtr1  rtr2  rtr3  rtr4
 ### Step 2 - Deploy
 The network.bgp.run role uses the Deploy operations to apply changes to the listed resources. The `deploy` works well for additions to the device's configuration because it uses the state of merged. The state of merged will not overwrite any existing configurations.
 
-1. Add a new BGP network prefix "192.168.3.3" mask "255.255.255.255" for rtr1 to the "scoped_config_mangement/hostvars/rtr1/bgp_address_family.yaml" configuration file. and 
-"192.168.4.4/32 entry to the "scoped_config_mangement/hostvars/rtr2/bgp_address_family.yaml" configuration file. These entries will advertise the Loopback0 from rtr3 and rtr4.
+1. Add a new BGP network prefix "192.168.3.3" mask "255.255.255.255" for rtr1 to the "scoped_config_management/hostvars/rtr1/bgp_address_family.yaml" configuration file. and 
+"192.168.4.4/32 entry to the "scoped_config_management/hostvars/rtr2/bgp_address_family.yaml" configuration file. These entries will advertise the Loopback0 from rtr3 and rtr4.
 
 - Example for rtr2
 ~~~
@@ -109,7 +109,7 @@ git push
 ~~~
 
 3. The playbook `deploy.yml` in `scoped_config_management/` 
-- Note the simularity to the persist.yml but this time the operation is "deploy". 
+- Note the similarity to the persist.yml but this time the operation is "deploy". 
 
 4. Launch the Network-Validated-Deploy job-template. After the deploy.yml completes, ensure that the playbook "changed" adds the network prefix "192.168.4.4 and 192.168.3.3"
 
@@ -214,7 +214,7 @@ The resource_manager role and other related roles such ad network.bgp.run use th
 ssh rtr1
 ~~~
 
-2. Use the CLI to add a network prefix to rtr1 for rtr3's loobback0 that is a mistake. Sometimes OOB changes made from the CLI are prown to mistakes. Ooops you just fat fingered it....
+2. Use the CLI to add a network prefix to rtr1 for rtr3's loobback0 that is a mistake. Sometimes OOB changes made from the CLI are pron to mistakes. Ooops you just fat fingered it....
 
 ~~~
 config t
@@ -226,24 +226,24 @@ end
 
 5. Launch the `Network-Validated-Detect` and note the configuration drift for rtr1.
 
-The rtr1's running config is the before diff in red. The 192.168.1.3 entry is drift from our host_vars (SSOT) becuase it was configured OOB and isn't present in the host_vars.
+The rtr1's running config is the before diff in red. The 192.168.1.3 entry is drift from our host_vars (SSOT) because it was configured OOB and isn't present in the host_vars.
 
 ![drift](../images/drift.png) 
 
 ### Step 4 - Remediate
-The resource_manager role and other related roles such ad network.bgp.run use the remediation action to overrite (add or remove) configuration that are not reconsiled with the host_vars yaml files. In this demo the host_vars files are our single source of truth (SSOT).
+The resource_manager role and other related roles such ad network.bgp.run use the remediation action to overwrite (add or remove) configuration that are not reconciled with the host_vars yaml files. In this demo the host_vars files are our single source of truth (SSOT).
 
 1. Launch the `Network-Validated-Remediate` job-template
 Ensure that the playbook removes the "errored" 192.168.1.3 network prefix mistake to rtr1 and "changes" adds the network prefix "192.168.3.3 to rtr1. 
 
 2. Review the changed entry for rtr1 to validate the 192.168.1.3 entry was successfully removed.
 
-Congratulations the Validated network.base collection has sucessfully reconciled your routers with the `host_vars` source of truth! 
+Congratulations the Validated network.base collection has successfully reconciled your routers with the `host_vars` source of truth! 
 
 # Key Takeaways
-* Validated Content provides inteligent `roles` with out of the box configurations
+* Validated Content provides intelligent `roles` with out of the box configurations
 * Brownfield configurations can be gathered and pushed to a Git repo as a source of truth
-* Specialty valideated content make adds, changes, drift and rolebacks very easy.
+* Specialty validated content make adds, changes, drift and rollbacks very easy.
 
 ## Return to Demo Menu
  - [Menu of Demos](../README.md)

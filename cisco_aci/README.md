@@ -52,7 +52,7 @@ git pull
 #### Save and Push changes from vscode to gitea
 ~~~
 git add all
-git commit -m 'changed exting tenant'
+git commit -m 'changed existing tenant'
 git push
 ~~~ 
 5.  Return to AAP JOBs to approve change control step in the 0-ACI-as-Brownfield-Workflow
@@ -61,7 +61,7 @@ git push
 8. Config Drift with Diff
 
 #### step 1 - Rerun the 0-ACI-as-Brownfield-Workflow 
-This time we will pull in the changes made in the afore mentioned `vars` becuase they become existing configurations in the default folders written by the playbooks in each role.
+This time we will pull in the changes made in the afore mentioned `vars` because they become existing configurations in the default folders written by the playbooks in each role.
 
 It's ok to stay `paused` at the approval stage of the workflow for this exercise.
 
@@ -73,7 +73,7 @@ git pull
 #### step 2 - Change directories to the `brownfield_tenant_deploy/defaults/main
 Now you will be able to locate the tenants.yml diff the previous defaults/main/tenants.yml in the repo.
 
-#### step 3 - Locate the files from the commit comnents
+#### step 3 - Locate the files from the commit comments
  Locate the comments that state: "Updates made by ansible with play: ACI Brownfield to YAML Collection"
 The way to see the comments is:
 ~~~

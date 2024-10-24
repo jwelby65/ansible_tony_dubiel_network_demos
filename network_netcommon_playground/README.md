@@ -31,7 +31,7 @@ git pull
 click on facts.yaml for each router to review configs
 7. Review the `network_netcommon_facts.yml` playbook
 8. Make an OOB change to rtr1  
-9. Run the Network-Netcommon-Diff jo-template and locat the OOB change made above
+9. Run the Network-Netcommon-Diff jo-template and locate the OOB change made above
 10. Make an addition to the rtr1 tunnel interfaces in host_vars facts.yaml 
 * Note not all of the resource modules are enabled in the demo
 * Remember to push your change to the gitea repo using VSCode git extension or CLI

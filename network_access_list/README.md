@@ -25,7 +25,7 @@
 
 
 ## Objective
-To deploy and change ACLs and ACL entries using valadated collection content.
+To deploy and change ACLs and ACL entries using validated collection content.
 
 ## Overview
 This demo uses the network.acs collection and the network.acls role from Validated Content to deploy or modify router access list configurations. 
@@ -593,7 +593,7 @@ Output:
 ~~~
 
 ## Step 6 - Verify the ACL change
-1. Access rtr1 to verfify the new ACL `ansible`
+1. Access rtr1 to verify the new ACL `ansible`
 
 rtr1
 ~~~
@@ -638,7 +638,7 @@ git push
 ~~~
 
 ## Step 8 - Launch the Network ACLs Remediate Template
-Since we are modifing an existing entry we would use remediate. `override`. If it were a new entry we could use deploy `merge`
+Since we are modifying an existing entry we would use remediate. `override`. If it were a new entry we could use deploy `merge`
 
 1. Review the changed tasks in hte output.
 
@@ -651,7 +651,7 @@ Since we are modifing an existing entry we would use remediate. `override`. If i
 ~~~
 
 # Key Takeaways
-* Noramlize ACL managment across vendors
+* Normalize ACL management across vendors
 * Easy ACL additions and modifications
 * Check if ACLs are in compliance
 * Clean stale ACL entries that are no longer needed
