@@ -13,6 +13,23 @@ Port: 22
 NetConf: 830
 NXAPI: 443
 
+## Summary of Steps
+
+1. Run the Job-template `network_brownfield_resource_modules` for the brownfield.yml
+
+2. Inspect your new host_vars
+
+3. Make a change to the interfaces (add a description)
+
+4. Push Change to gitea repo
+
+5. Run the Job-template `network_brownfield_diff` Job template for the diff.yml playbook to identify the difference between the SSOT `host_vars` versus the running configuration on the swith. 
+
+6. Run the `network_brownfield_deploy` Job-template for the deploy.yml playbook to add the change
+
+7. Optional `Check Ports` Demo
+* In this demo we identify interfaces/l2_interfaces that match specific configurations. This demo uses network resource module facts and selectattr filters.
+
 [Table of Contents](#table-of-contents)
 - [Step 1 - Run the Job-template network_brownfield_resource_modules](#step-1---run-the-job--template-network-brownfield-resource-modules)
 - [Step 2 - Inspect your new host_vars](#step-2---inspect-your-new-host_vars)
@@ -193,42 +210,8 @@ ok: [nxos] => {
     ]
 }
 ~~~
-# Key Takeaways
-* Ansible makes it easy to gather and save configs a YAML files in host_vars.
-* Ansible makes it easy to make changes on brownfield devices.
-* It's easy to locate configurations on devices by using network_resource_modules and filters for selecattr and map.
-
-## Return to Demo Menu
- - [Menu of Demos](../README.md)
 
 
- 
- 
-
-Host	              	
-sbx-nxos-mgmt.cisco.com	
-Username: admin
-Password: Admin_1234!
-Port: 22
-NetConf: 830
-NXAPI: 443
-
-## Steps
-
-1. Run the Job-template `network_brownfield_resource_modules` for the brownfield.yml
-
-2. Inspect your new host_vars
-
-3. Make a change to the interfaces (add a description)
-
-4. Push Change to gitea repo
-
-5. Run the Job-template `network_brownfield_diff` Job template for the diff.yml playbook to identify the difference between the SSOT `host_vars` versus the running configuration on the swith. 
-
-6. Run the `network_brownfield_deploy` Job-template for the deploy.yml playbook to add the change
-
-7. Optional `Check Ports` Demo
-* In this demo we identify interfaces/l2_interfaces that match specific configurations. This demo uses network resource module facts and selectattr filters.
 
 Step 1: ssh to the Cisco NXOS always on sandbox.
 
@@ -270,6 +253,12 @@ end
 
 Step 3: Launch the "Network-Brownfield-Config-Ports" job template 
 Observe how the ansible_facts with network resource modules and selectattr filters can match on specific keys. 
+
+
+# Key Takeaways
+* Ansible makes it easy to gather and save configs a YAML files in host_vars.
+* Ansible makes it easy to make changes on brownfield devices.
+* It's easy to locate configurations on devices by using network_resource_modules and filters for selecattr and map.
 
 ## Return to Demo Menu
  - [Menu of Demos](../README.md)
