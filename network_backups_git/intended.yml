@@ -26,6 +26,8 @@
         intended_config: "{{ lookup('file', '/tmp/network-demos-repo/network_backup_files/{{ inventory_hostname }}.txt') }}"
         diff_against: intended
       when: inventory_hostname in groups['arista']
+      register: differ
+      changed_when: differ.diff != 0
 
     - name: Diff against juniper junos configuration
       junipernetworks.junos.junos_config:
