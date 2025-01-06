@@ -238,7 +238,7 @@ The setup.yml playbook will require extra variables when running in ansible-navi
 Run the `ansible-navigator` command with the `run` argument and -m stdout as well as  -e for the `--extra-vars`
 
   ~~~
-  $ ansible-navigator run controller_as_code/setup.yml --eei registry.gitlab.com/redhatautomation/ee-validated-25:latest -m stdout -e "username=gitea git_password=gitea password=<replace-with-lab-student-password>"
+  ansible-navigator run controller_as_code/setup.yml --eei registry.gitlab.com/redhatautomation/ee-validated-25:latest -m stdout -e "username=gitea git_password=gitea password=<replace-with-lab-student-password>"
   ~~~
 
 #### Output "truncated"
