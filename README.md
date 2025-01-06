@@ -124,7 +124,7 @@ ansible-navigator run -m stdout gitea.yml
 3. setup VSCode for git (open the file explorer to `network-demos-repo/`)
 4. From the VSCode terminal - Add your student pod password and run the following command from the `network-demos-repo/` directory
 ~~~
- ansible-navigator run controller_as_code/setup.yml --eei registry.gitlab.com/redhatautomation/validated-network-ee:latest -m stdout -e "username=gitea git_password=gitea password=<replace-with-lab-student-password>"
+ ansible-navigator run controller_as_code/setup.yml --eei registry.gitlab.com/redhatautomation/ee-validated-25:latest -m stdout -e "username=gitea git_password=gitea password=<replace-with-lab-student-password>"
 ~~~
 
 ## Exercise 1 - Setting up the Gitea Repo and VSCode
@@ -238,7 +238,7 @@ The setup.yml playbook will require extra variables when running in ansible-navi
 Run the `ansible-navigator` command with the `run` argument and -m stdout as well as  -e for the `--extra-vars`
 
   ~~~
-  $ ansible-navigator run controller_as_code/setup.yml --eei registry.gitlab.com/redhatautomation/validated-network-ee:latest -m stdout -e "username=gitea git_password=gitea password=<replace-with-lab-student-password>"
+  $ ansible-navigator run controller_as_code/setup.yml --eei registry.gitlab.com/redhatautomation/ee-validated-25:latest -m stdout -e "username=gitea git_password=gitea password=<replace-with-lab-student-password>"
   ~~~
 
 #### Output "truncated"
