@@ -200,10 +200,9 @@ In the pop-up window, choose the `/home/student/network-demos-repo` folder, and 
 
 1. Open the `network-demos-repo` directory in the browser tab for Visual Studio Code and navigate to open setup.yml:
 2. File Explorer - Open folder -> /network-demos-repo/
-3. Locate and review the /controller-as-code/setup.yml
-4. Examine the playbook tasks
+3. Open up a new terminal for later
 
-### Step 5 - Create a Setup Project and Job-Template
+### Step 5 - Create a Startup Project and Job-Template
 
 1. Access the Ansible Autmation GUI from the https://xxxxx.example.opentlc.com/ link. 
 - Your link is in the RHDP pod information.
