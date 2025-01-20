@@ -758,6 +758,7 @@
         success_nodes:
           - ACI-Brownfield-Deploy
       ignore_errors: true
+      failed_when: username == ''
 
     - name: ACI-Brownfield-to-YAML
       ansible.controller.workflow_job_template_node:

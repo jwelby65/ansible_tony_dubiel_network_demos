@@ -111,27 +111,11 @@ For the below demos insure you are always using files from /home/student/network
    
 # Getting Started
 
-## Summary of steps
-The following steps only take a few minutes to prep all the demos. Please scroll down further for more detailed steps and screen shots.
-1. Open a CLI terminal in VSCode 
-~~~ 
-wget https://gitlab.com/redhatautomation/network_demos/-/raw/main/gitea/gitea.yml
-~~~
-2. Run the gitea.yml playbook
-~~~
-ansible-navigator run -m stdout gitea.yml
-~~~
-3. setup VSCode for git (open the file explorer to `network-demos-repo/`)
-4. From the VSCode terminal - Add your student pod password and run the following command from the `network-demos-repo/` directory
-~~~
- ansible-navigator run controller_as_code/setup.yml --eei registry.gitlab.com/redhatautomation/ee-validated-25:latest -m stdout -e "username=gitea git_password=gitea password=<replace-with-lab-student-password>"
-~~~
-
-## Exercise 1 - Setting up the Gitea Repo and VSCode
+## Setting up the Gitea Repo and VSCode
 
 ## Table of Contents
 
-- [Exercise 1 - Setting up the Gitea Repo and VSCode](#exercise-1---seting-up-the-gitea-repo-and-vscode)
+- [Exercise 0 - Setting up the Gitea Repo and VSCode](#exercise-0---seting-up-the-gitea-repo-and-vscode)
   - [Table of Contents](#table-of-contents)
   - [Objective](#objective)
   - [Diagram](#diagram)
@@ -195,15 +179,9 @@ wget https://gitlab.com/redhatautomation/network_demos/-/raw/main/gitea/gitea.ym
 You can run the ansible-navigator command with low verbosity, or if you want to see more of what Ansible is doing, you can add `-v` (up to 4 v's) to the ansible-navigator command.
 ```bash
 ansible-navigator run -m stdout gitea.yml
-or 
-ansible-navigator run -m stdout gitea.yml -v
+```
+Running the gitea.yml playbook will output to the terminal all of the tasks that are done to deploy the Gitea container, configure it for use in the environment, and setup the network-demos-repo that we will be working out of.
 
-```
-Running the gitea.yml playbook will output to the terminal all of the tasks that are done to deploy the Gitea container, configure it for use in the environment, and setup the network-demos-repo that we will be working out of.  When the playbook has finished running, you should be able to change into the network-demos-repo directory and run git status to see that we are up today.
-```
-cd network-demos-repo
-git status
-```
 ### Step 4 - Open the project directory in Visual Studio Code
 
 Click on the files icon in the upper right corner of your Visual Studio Code window, and click `Open Folder`.
@@ -211,11 +189,6 @@ Click on the files icon in the upper right corner of your Visual Studio Code win
 ![picture of open folder](images/open_folder.png)
 
 In the pop-up window, choose the `/home/student/network-demos-repo` folder, and select `OK`.
-
- 
-## Step 5: Controller as Code
-
-### Variables
 
 - Connect to Visual Studio Code from the Workshop launch page (provided by your instructor).  The password is provided below the WebUI link.
 
@@ -230,47 +203,77 @@ In the pop-up window, choose the `/home/student/network-demos-repo` folder, and 
 3. Locate and review the /controller-as-code/setup.yml
 4. Examine the playbook tasks
 
-### Step 6 - Run Playbook 
-The setup.yml playbook will require extra variables when running in ansible-navigator.
+### Step 5 - Create a Setup Project and Job-Template
 
-- The CONTROLLER_PASSWORD in setup.yml is the same password assigned to your RHDP student POD for the Ansible Controller
+1. Access the Ansible Autmation GUI from the https://xxxxx.example.opentlc.com/ link. 
+- Your link is int RHDP pod information.
 
-Run the `ansible-navigator` command with the `run` argument and -m stdout as well as  -e for the `--extra-vars`
+2. Create a new project with the folowing parameters:
+* name: startup
+* organization: Default
+* source control type: Git
+* source control URL: https://gitlab.com/redhatautomation/network_demos.git
+* Execution environment: Control Plane Execution Environment
+* Check update on launch
 
-  ~~~
-  ansible-navigator run controller_as_code/setup.yml --eei registry.gitlab.com/redhatautomation/ee-validated-25:latest -m stdout -e "username=gitea git_password=gitea password=<replace-with-lab-student-password>"
+* save and validate that the repo synchronizes
+
+ ![startup project](images/startup_project.png)
+
+
+3. Create a new job template with the folowing parameters:
+### Note,  `password` is the same password assigned to your RHDP student POD for the Ansible Controller
+
+* name: startup
+* Organization: Default
+* Inventory: Workshop Inventory
+* project: startup
+* Execution environment: Control Plane Execution Environment
+* Extra variables
+~~~
+username: gitea
+git_password: gitea
+password: 'change'
+~~~
+`password` is the same password assigned to your RHDP student POD for the Ansible Controller
+
+![startup job template](images/startup_job_template.png)
+
+### Step 6 - Run the sartup Job-Template  
+The setup.yml playbook uses extra variables that were provided to the Setup Job-Template. Most likely a failure in the job template indicates a parameter or extra variable missmatch. 
+
+![startup job launch](images/startup_launch.png)
   ~~~
 
 #### Output "truncated"
-The first run will show 'changed'
-```bash
-PLAY [Playbook to configure ansible controller] ********************************
 
-TASK [Gathering Facts] *********************************************************
-ok: [localhost]
-
-TASK [Create projects] *********************************************************
-ok: [localhost]
-
-TASK [Add group] ***************************************************************
-ok: [localhost]
-
-TASK [Add group] ***************************************************************
-ok: [localhost]
-
-TASK [Add group] ***************************************************************
-ok: [localhost]
-
-TASK [Create Execution Environments] *******************************************
-ok: [localhost]
-
-TASK [Gitea Credential Type] *******************************************************
-ok: [localhost]
-
- TASK [Gitea Credential] *******************************************************
-ok: [localhost]
 ```
-### Step 7 Access the AAP Controller
+TASK [Create a job-template - Network-Access-List-Deploy] **********************
+393
+changed: [localhost]
+394
+395
+TASK [Create a job-template - Network-Access-List-Detect] **********************
+396
+changed: [localhost]
+397
+398
+TASK [Create a job-template - Network-Access-List-Remediate] *******************
+399
+changed: [localhost]
+400
+401
+TASK [Create a job-template - Network-Access-List-Getfacts] ********************
+402
+changed: [localhost]
+403
+404
+PLAY RECAP *********************************************************************
+405
+localhost                  : ok=132  changed=129  unreachable=0    failed=0    skipped=0    rescued=0
+~~~
+
+### Step 7 Access the AAP Controller to complete the demos
 
 Access your AAP from the https://xxxxx.example.opentlc.com/ link. 
 - Your link is int RHDP pod information.
