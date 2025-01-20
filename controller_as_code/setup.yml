@@ -80,6 +80,13 @@
         image: registry.gitlab.com/redhatautomation/validated-network-ee:latest
         pull: missing
 
+    - name: Create Execution Environments
+      ansible.controller.execution_environment:
+        name: "EE Validated 25"
+        image: registry.gitlab.com/redhatautomation/ee-validated-25:latest
+        pull: missing
+
+
     - name: Gitea Credential Type
       ansible.controller.credential_type:
         injectors:
