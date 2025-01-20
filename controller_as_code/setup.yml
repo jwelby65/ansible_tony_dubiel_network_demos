@@ -137,7 +137,7 @@
           - "Workshop Credential"
           - "Gitea Credential"
           - "Controller Credential"
-        execution_environment: "Validated Network"
+        execution_environment: "EE Validated 25"
         state: "present"
         survey_enabled: true
         survey_spec:
