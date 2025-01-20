@@ -239,8 +239,8 @@ password: 'change'
 
 ![startup job template](images/startup_job_template.png)
 
-### Step 6 - Run the sartup Job-Template  
-The setup.yml playbook uses extra variables that were provided to the Setup Job-Template. Most likely a failure in the job template indicates a parameter or extra variable missmatch. 
+### Step 6 - Run the startup Job-Template  
+The setup.yml playbook uses extra variables that were provided to the Setup Job-Template. Most likely a failure in the job template indicates a parameter or extra variable missmatch. The playbook typically takes up to 4 minutes to build all of the demos.
 
 ![startup job launch](images/startup_launch.png)
   ~~~
