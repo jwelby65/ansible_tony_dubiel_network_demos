@@ -190,17 +190,7 @@ Click on the files icon in the upper right corner of your Visual Studio Code win
 
 In the pop-up window, choose the `/home/student/network-demos-repo` folder, and select `OK`.
 
-- Connect to Visual Studio Code from the Workshop launch page (provided by your instructor).  The password is provided below the WebUI link.
-
-  ![launch page](images/launch_page.png)
-
-- Type in the provided password to connect.
-
-  ![login vs code](images/vscode_login.png)
-
-1. Open the `network-demos-repo` directory in the browser tab for Visual Studio Code and navigate to open setup.yml:
-2. File Explorer - Open folder -> /network-demos-repo/
-3. Open up a new terminal for later
+- Open up a new terminal for later
 
 ### Step 5 - Create a Startup Project and Job-Template
 
