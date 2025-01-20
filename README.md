@@ -197,20 +197,20 @@ In the pop-up window, choose the `/home/student/network-demos-repo` folder, and 
 1. Access the Ansible Autmation GUI from the https://xxxxx.example.opentlc.com/ link. 
 - Your link is in the RHDP pod information.
 
-2. Create a new project with the folowing parameters:
+2. Create a new project with the following parameters:
 * name: startup
 * organization: Default
 * source control type: Git
 * source control URL: https://gitlab.com/redhatautomation/network_demos.git
 * Execution environment: Control Plane Execution Environment
-* Check update on launch
+* Check update revision on launch
 
 * save and validate that the repo synchronizes
 
  ![startup project](images/startup_project.png)
 
 
-3. Create a new job template with the folowing parameters:
+3. Create a new job template with the following parameters:
 ### Note,  `password` is the same password assigned to your RHDP student POD for the Ansible Controller
 
 * name: startup
