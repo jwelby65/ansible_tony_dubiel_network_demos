@@ -248,29 +248,34 @@ The setup.yml playbook uses extra variables that were provided to the Setup Job-
 #### Output "truncated"
 
 ```
-TASK [Create a job-template - Network-Access-List-Deploy] **********************
+TASK [Create a job-template - Network-Netcommon-Commands] **********************
+392
+ok: [localhost]
 393
-changed: [localhost]
 394
+TASK [Create a job-template - Network-Access-List-Deploy] **********************
 395
-TASK [Create a job-template - Network-Access-List-Detect] **********************
+ok: [localhost]
 396
-changed: [localhost]
 397
+TASK [Create a job-template - Network-Access-List-Detect] **********************
 398
-TASK [Create a job-template - Network-Access-List-Remediate] *******************
+ok: [localhost]
 399
-changed: [localhost]
 400
+TASK [Create a job-template - Network-Access-List-Remediate] *******************
 401
-TASK [Create a job-template - Network-Access-List-Getfacts] ********************
+ok: [localhost]
 402
-changed: [localhost]
 403
+TASK [Create a job-template - Network-Access-List-Getfacts] ********************
 404
-PLAY RECAP *********************************************************************
+ok: [localhost]
 405
-localhost                  : ok=132  changed=129  unreachable=0    failed=0    skipped=0    rescued=0
+406
+PLAY RECAP *********************************************************************
+407
+localhost                  : ok=133  changed=7    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
 ~~~
 
 ### Step 7 Access the AAP Controller to complete the demos
