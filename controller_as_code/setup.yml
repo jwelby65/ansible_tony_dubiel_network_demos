@@ -366,7 +366,7 @@
         credentials:
           - "Workshop Credential"
           - "Controller Credential"
-        execution_environment: "Validated Network"
+        execution_environment: "EE Validated 25"
         state: "present"
 
     - name: Create a job-template - Network Automation - Restore
@@ -1876,7 +1876,7 @@
           - "Workshop Credential"
           - "Gitea Credential"
           - "Controller Credential"
-        execution_environment: "Validated Network"
+        execution_environment: "EE Validated 25"
         state: "present"
         survey_enabled: true
         survey_spec:
