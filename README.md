@@ -206,7 +206,7 @@ In the pop-up window, choose the `/home/student/network-demos-repo` folder, and 
 ### Step 5 - Create a Setup Project and Job-Template
 
 1. Access the Ansible Autmation GUI from the https://xxxxx.example.opentlc.com/ link. 
-- Your link is int RHDP pod information.
+- Your link is in the RHDP pod information.
 
 2. Create a new project with the folowing parameters:
 * name: startup
