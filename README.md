@@ -180,7 +180,7 @@ You can run the ansible-navigator command with low verbosity, or if you want to 
 ```bash
 ansible-navigator run -m stdout gitea.yml
 ```
-Running the gitea.yml playbook will output to the terminal all of the tasks that are done to deploy the Gitea container, configure it for use in the environment, and setup the network-demos-repo that we will be working out of.
+Running the gitea.yml playbook will output to the terminal all of the tasks that are done to deploy the Gitea container, configure it for use in the environment, and setup the network-demos-repo that we will be working from.
 
 ### Step 4 - Open the project directory in Visual Studio Code
 
@@ -190,7 +190,7 @@ Click on the files icon in the upper right corner of your Visual Studio Code win
 
 In the pop-up window, choose the `/home/student/network-demos-repo` folder, and select `OK`.
 
-- Open up a new terminal for later
+- Open up a new terminal for later.
 
 ### Step 5 - Create a Startup Project and Job-Template
 
