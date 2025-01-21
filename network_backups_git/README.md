@@ -110,10 +110,8 @@ rtr4                       : ok=8    changed=1    unreachable=0    failed=0    s
 ### Step 2 - Review Branches
 Note, the following steps provide GIT CLI instructions because some environments are unable to expose the gitea GUI. 
 
-#### For example:
-
 #### Git CLI
-1. In VSCode terminal `network_backups_git/`
+1. In VSCode terminal
 ~~~
 $ git branch -r
 ~~~
@@ -121,17 +119,14 @@ $ git branch -r
 example output:
 ~~~
 [student@ansible-1 network-demos-repo]$ git branch -r
-  origin/ansible-backup_cisco_configs_to_gitea_in_branches-2024-01-29T173838.717897+0000
+  origin/initial_config-2024-01-29T173838.717897+0000
   origin/master
 ~~~
 
-- Navigate to the network_backup_files folder and review the router config files.
-
 ### Checkout branch in vscode terminal
 ~~~
-[student@ansible-1 network-demos-repo]$ git checkout ansible-backup_cisco_configs_to_gitea_in_branches-2024-01-29T173838.717897+0000
-branch 'ansible-backup_cisco_configs_to_gitea_in_branches-2024-01-29T173838.717897+0000' set up to track 'origin/ansible-backup_cisco_configs_to_gitea_in_branches-2024-01-29T173838.717897+0000'.
-Switched to a new branch 'ansible-backup_cisco_configs_to_gitea_in_branches-2024-01-29T173838.717897+0000'
+[student@ansible-1 network-demos-repo]$ git checkout initial_config-2024-01-29T173838.717897
+Switched to a new branch 'initial_config-2024-01-29T173838.717897'
 ~~~
 ### List the network_backup_files to the branch
 ~~~
@@ -153,10 +148,10 @@ service timestamps log datetime msec
 ~~~
 Truncated
 
-### Checkout main branch
-It's important to return to the main branch !!!!!!!
+### Checkout master branch
+It's important to return to the master branch !!!!!!!
 ~~~
-$ git checkout main
+$ git checkout master
 ~~~
 
 # Network Intended GIT
