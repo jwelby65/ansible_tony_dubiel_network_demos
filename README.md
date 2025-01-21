@@ -218,6 +218,8 @@ In the pop-up window, choose the `/home/student/network-demos-repo` folder, and 
 * Inventory: Workshop Inventory
 * project: startup
 * Execution environment: Control Plane Execution Environment
+* Playbook: 0-controller_as_code/setup.yml
+* Credential: Controller Credential
 * Extra variables
 ~~~
 username: gitea
