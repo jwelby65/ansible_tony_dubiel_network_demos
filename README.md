@@ -226,6 +226,7 @@ In the pop-up window, choose the `/home/student/network-demos-repo` folder, and 
 username: gitea
 git_password: gitea
 password: 'change'
+### Don't Forget to change the password!
 ~~~
 `password` is the same password assigned to your RHDP student POD for the Ansible Controller
 
