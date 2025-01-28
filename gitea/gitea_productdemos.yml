@@ -71,7 +71,7 @@
 
     - name: Create gitea repo "network-demos-repo"
       ansible.builtin.uri:
-        url: "http://{{ ansible_host }}:3000/api/v1/user/repos/"
+        url: "http://localhost:3000/api/v1/user/repos/"
         user: "{{ user }}"
         password: "{{ password }}"
         force_basic_auth: true
@@ -100,7 +100,7 @@
 
     - name: Clone network-demos-repo on Gitea server
       ansible.builtin.shell:
-        cmd: git clone http://gitea:gitea@{{ ansible_host }}:3000/gitea/network-demos-repo.git /home/student/network-demos-repo
+        cmd: git clone http://gitea:gitea@localhost:3000/gitea/network-demos-repo.git /home/student/network-demos-repo
       become: true
 
       ignore_errors: true
@@ -120,7 +120,7 @@
         - git config --global user.email admin@example.com
         - git config --global user.name gitea
         - git init
-        - git remote set-url origin http://gitea:gitea@{{ ansible_host }}:3000/gitea/network-demos-repo.git
+        - git remote set-url origin http://gitea:gitea@localhost:3000/gitea/network-demos-repo.git
         - git add --all 
         - git commit --allow-empty -m 'setup'
         - git push --set-upstream origin master
