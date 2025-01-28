@@ -19,7 +19,6 @@
         path: /home/ec2-user/gitea_data
         state: directory
         mode: '0755'
-      become: true
 
     - name: Run gitea container
       containers.podman.podman_container:
@@ -31,34 +30,27 @@
         ports:
           - "3000:3000"
       timeout: 10
-      become: true
-
 
     - name: Create gitea database
       ansible.builtin.shell:
         cmd: podman exec --user git gitea touch /data/gitea/gitea.db
-      become: true
       ignore_errors: true
   
     - name: Set the ROOT_URL
       ansible.builtin.shell:
         cmd: podman exec --user git gitea sed -i -e "s/^ROOT_URL *= $/ROOT_URL = https:\/\/{{ ansible_host }}\/gitea\//" /data/gitea/conf/app.ini
-      become: true
 
     - name: Include Allowed Domains for Migration
       ansible.builtin.shell:
         cmd: podman exec --user git gitea sed -i '$ a\\n[migrations]\nALLOWED_DOMAINS = gitlab.com' /data/gitea/conf/app.ini
-      become: true
 
     - name: Lock app.ini
       ansible.builtin.shell:
         cmd: podman exec --user git gitea sed -i -e "s/^INSTALL_LOCK.*/INSTALL_LOCK=true/" /data/gitea/conf/app.ini
-      become: true
 
     - name: Restart gitea
       ansible.builtin.shell:
         cmd: podman restart gitea
-      become: true
 
     - name: Add gitea user
       ansible.builtin.shell:
@@ -120,11 +112,13 @@
         state: absent
 
     - name: Install NGINX
+      become: true
       ansible.builtin.yum:
         name: nginx
         state: installed
 
     - name: Start NGINX
+      become: true
       ansible.builtin.service:
         name: nginx
         enabled: true
