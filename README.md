@@ -216,7 +216,6 @@ In the pop-up window, choose the `/home/student/network-demos-repo` folder, and 
 ### Note,  `password` is the same password assigned to your RHDP student POD for the Ansible Controller
 
 * name: startup
-* Organization: Default
 * Inventory: Workshop Inventory
 * project: startup
 * Execution environment: Control Plane Execution Environment
