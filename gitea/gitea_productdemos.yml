@@ -52,6 +52,10 @@
       ansible.builtin.shell:
         cmd: podman restart gitea
 
+    - name: Pause
+      ansible.builtin.pause:
+        seconds: 20
+
     - name: Add gitea user
       ansible.builtin.shell:
         cmd: "podman exec gitea gitea admin user create --admin --username gitea --password {{ password }} --email admin@example.com"
