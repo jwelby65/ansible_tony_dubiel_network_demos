@@ -124,7 +124,9 @@ For the below demos insure you are always using files from /home/student/network
     - [Step 2 - Using the Terminal](#step-2---using-the-terminal)
     - [Step 3 - Deploy Gitea on the Control Node](#step-3---deploy-gitea-on-the-control-node)
     - [Step 4 - Open the project directory in Visual Studio Code](#step-4---open-the-project-directory-in-visual-studio-code)
-    - [Step 5 - Create and check in to your repo](#step-5---create-and-check-in-to-your-repo)
+   - [Step 5 - Create a Startup Project and Job-Template](#step-5--create-a-startup-project-and-job-template)
+    - [Step 6 - Run the startup Job-Template](#step-6--run-the-startup-job-template)
+    - [Step 7 - Access the AAP Controller to complete the demos](#step-7---access-the-aap-controller-to-complete-the-demos)
 
 ## Objective
 
