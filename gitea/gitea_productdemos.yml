@@ -55,8 +55,6 @@
     - name: Add gitea user
       ansible.builtin.shell:
         cmd: "podman exec gitea gitea admin user create --admin --username gitea --password {{ password }} --email admin@example.com"
-      ignore_errors: true
-      no_log: yes
 
     - name: Create gitea repo "network-demos-repo"
       ansible.builtin.uri:
