@@ -26,7 +26,7 @@
         { 
         device_type: "{{ device.json.results.0['device_type']['id'] }}",
         site: "{{ device.json.results.0['site']['id'] }}",
-        role: "{{ device.json.results.0['device_role']['id'] }}",
+        role: "{{ device.json.results.0['role']['id'] }}",
         config_template: 1
         }
       body_format: json 
