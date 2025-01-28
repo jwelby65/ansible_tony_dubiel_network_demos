@@ -113,7 +113,8 @@ Note, the following steps provide GIT CLI instructions because some environments
 #### Git CLI
 1. In VSCode terminal
 ~~~
-$ git branch -r
+git pull
+git branch -r
 ~~~
 
 example output:
