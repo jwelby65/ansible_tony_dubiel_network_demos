@@ -14,6 +14,12 @@
         state: installed
       become: true
 
+    - name: Install Git
+      ansible.builtin.dnf:
+        name: git
+        state: installed
+      become: true
+
     - name: Create the directory for Gitea
       ansible.builtin.file:
         path: /home/ec2-user/gitea_data
