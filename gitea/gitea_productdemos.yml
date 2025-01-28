@@ -16,7 +16,7 @@
 
     - name: Create the directory for Gitea
       ansible.builtin.file:
-        path: /home/student/gitea_data
+        path: /home/ec2-user/gitea_data
         state: directory
         mode: '0755'
       become: true
@@ -26,14 +26,12 @@
         name: gitea
         image: docker.io/gitea/gitea:1.14.2
         volumes:
-          - /home/student/gitea_data:/data:z
+          - /home/ec2-user/gitea_data:/data:z
         state: started
         ports:
           - "3000:3000"
       timeout: 10
-      # ignore_errors: true
       become: true
-      # become_user: student
 
 
     - name: Create gitea database
@@ -67,7 +65,6 @@
         cmd: "podman exec gitea gitea admin user create --admin --username gitea --password {{ password }} --email admin@example.com"
       ignore_errors: true
       no_log: yes
-      become: true
 
     - name: Create gitea repo "network-demos-repo"
       ansible.builtin.uri:
@@ -83,39 +80,30 @@
         status_code:
           - 200
           - 201
-      ignore_errors: true
 
     - name: Clone current network_demos repo
       ansible.builtin.shell:
         cmd: git clone https://gitlab.com/redhatautomation/network_demos.git /home/ec2-user/network_demos
-      become: true
-
-      ignore_errors: true
 
     - name: Remove .git from network_demos
       ansible.builtin.shell:
         cmd: rm -rf .git
-        chdir: /home/student/network_demos
-      become: true
+        chdir: /home/ec2-user/network_demos
 
     - name: Clone network-demos-repo on Gitea server
       ansible.builtin.shell:
-        cmd: git clone http://gitea:gitea@localhost:3000/gitea/network-demos-repo.git /home/student/network-demos-repo
-      become: true
-
+        cmd: git clone http://gitea:gitea@localhost:3000/gitea/network-demos-repo.git /home/ec2-user/network-demos-repo
       ignore_errors: true
     
     - name: Copy files from network_demos to network-demos-repo/
       ansible.posix.synchronize:
-        src: /home/student/network_demos/
-        dest: /home/student/network-demos-repo/
-      become: true
-
+        src: /home/ec2-user/network_demos/
+        dest: /home/ec2-user/network-demos-repo/
     
     - name: Update Git on network-demos-repo
       ansible.builtin.shell:
         cmd: "{{ item }}"
-        chdir: /home/student/network-demos-repo
+        chdir: /home/ec2-user/network-demos-repo
       loop:
         - git config --global user.email admin@example.com
         - git config --global user.name gitea
@@ -125,13 +113,11 @@
         - git commit --allow-empty -m 'setup'
         - git push --set-upstream origin master
         - git push 
-      become: true
 
     - name: Delete the original workshop directory
       ansible.builtin.file:
-        path: /home/student/network_demos
+        path: /home/ec2-user/network_demos
         state: absent
-      become: true
 
     - name: Install NGINX
       ansible.builtin.yum:
