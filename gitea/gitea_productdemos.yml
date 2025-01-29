@@ -97,7 +97,7 @@
     
     - name: Copy files from network_demos to network-demos-repo/
       ansible.builtin.shell:
-        cmd: cp -a /home/ec2-user/network_demos/ /home/ec2-user/network-demos-repo/
+        cmd: cp -a /home/ec2-user/network_demos/* /home/ec2-user/network-demos-repo/
      ignore_errors: true
 
     - name: Update Git on network-demos-repo
