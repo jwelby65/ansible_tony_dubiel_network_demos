@@ -100,8 +100,6 @@
         cmd: "cp -a * /home/ec2-user/network-demos-repo/"
         chdir: /home/ec2-user/network_demos
 
-     ignore_errors: true
-
     - name: Update Git on network-demos-repo
       ansible.builtin.shell:
         cmd: "{{ item }}"
