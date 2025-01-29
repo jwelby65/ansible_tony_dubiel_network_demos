@@ -43,7 +43,7 @@
         - name: Retrieve a repository from a distant location and make it available locally
           ansible.scm.git_retrieve:
             origin:
-              url: "http://gitea:gitea@{{ hostvars['gitea'].public_dns_name }}/gitea/network-demos-repo.git"
+              url: "http://gitea:gitea@{{ hostvars['gitea'].public_dns_name }}/gitea/gitea/network-demos-repo.git"
               token: "{{ password }}"
           register: repository
 
