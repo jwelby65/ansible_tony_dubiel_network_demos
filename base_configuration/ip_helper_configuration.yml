@@ -2,14 +2,6 @@
 - name: Configure VLANs
   hosts: arista
   gather_facts: false
-  vars:
-    - dhcp_interfaces:
-        - interface: vlan20
-          helper: 1.1.1.1
-        - interface: vlan30
-          helper: 1.1.1.1
-        - interface: vlan40
-          helper: 1.1.1.90
 
   tasks:
 
