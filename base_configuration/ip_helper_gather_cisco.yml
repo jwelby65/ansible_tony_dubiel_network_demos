@@ -4,6 +4,7 @@
   gather_facts: false
   vars:
     ip_helper_search: '10.1.21.9'
+    new_ip_helper_address: '10.1.22.10'
   tasks:
 
     # - name: Use vlans resource module
@@ -47,20 +48,33 @@
         gather_network_resources: interfaces
       register: ios_facts
 
-    # - name: Set Fact for Switch Virtual Interfaces
-    #   loop: "{{ ansible_facts.network_resources.interfaces }}"
-    #   when: '"Vlan" in item.name'
-    #   ansible.builtin.set_fact:
-    #     svi_list: "{{ svi_list | default([]) + [ item.name | string] }}"
-
     - name: Set Fact for Switch Virtual Interfaces
       loop: "{{ ansible_facts.network_resources.interfaces }}"
       when: '"Vlan" in item.name'
+      ansible.builtin.set_fact:
+        svi_list: "{{ svi_list | default([]) + [ item.name | string] }}"
+
+    - name: Set Fact for Switch Virtual Interfaces
+      loop: "{{ svi_list }}"
       cisco.ios.ios_command:
-        commands: "sho run int {{ item.name }}"
+        commands: "sho run int {{ item }}"
       register: svi_interfaces
 
     - name: Print Switch Virtual Interfaces
+      loop: "{{ svi_interfaces.results }}"
+      loop_control:
+        loop_var: interface_svi
+      # when: 'ip_helper_search in interface_svi.stdout'
+      when: interface_svi.stdout is search(ip_helper_search)
       ansible.builtin.debug:
-        msg: "{{ svi_interfaces }}"
+        msg: "{{ interface_svi.item }}"
 
+    - name: Configure IP Helper Addresses
+      loop: "{{ svi_interfaces.results }}"
+      loop_control:
+        loop_var: interface_svi
+      when: interface_svi.stdout is search(ip_helper_search)
+      cisco.ios.ios_config:
+        lines:
+          - ip helper-address {{ new_ip_helper_address }}
+        parents: interface {{ interface_svi.item }}
