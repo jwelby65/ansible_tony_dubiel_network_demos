@@ -1,51 +1,66 @@
 ---
 - name: Configure VLANs
-  hosts: arista
+  hosts: cisco
   gather_facts: false
-
+  vars:
+    ip_helper_search: '10.1.21.9'
   tasks:
 
-    - name: Use vlans resource module
-      arista.eos.eos_vlans:
-        state: merged
-        config:
-          - name: desktops
-            vlan_id: 20
-          - name: servers
-            vlan_id: 30
-          - name: printers
-            vlan_id: 40
-          - name: DMZ
-            vlan_id: 50
+    # - name: Use vlans resource module
+    #   cisco.ios.ios_vlans:
+    #     state: merged
+    #     config:
+    #       - name: desktops
+    #         vlan_id: 20
+    #       - name: servers
+    #         vlan_id: 30
+    #       - name: printers
+    #         vlan_id: 40
+    #       - name: DMZ
+    #         vlan_id: 50
 
-    - name: Merge provided configuration with device configuration.
-      arista.eos.eos_l3_interfaces:
-        config:
-          - name: vlan20
-            ipv4:
-              - address: 198.51.100.14/24
-          - name: vlan30
-            ipv4:
-              - address: 203.0.113.27/24
-          - name: vlan40
-            ipv4:
-              - address: 203.0.114.27/24
-        state: merged
+    # - name: Merge provided configuration with device configuration.
+    #   cisco.ios.ios_l3_interfaces:
+    #     config:
+    #       - name: vlan20
+    #         ipv4:
+    #           - address: 198.51.100.14/24
+    #       - name: vlan30
+    #         ipv4:
+    #           - address: 203.0.113.27/24
+    #       - name: vlan40
+    #         ipv4:
+    #           - address: 203.0.114.27/24
+    #     state: merged
 
 
-    - name: Configure IP Helper Addresses
-      arista.eos.eos_config:
-        lines:
-          - ip helper-address {{ item.helper }}
-        parents: interface {{ item.interface }}
-      with_items: "{{ dhcp_interfaces }}"
+    # - name: Configure IP Helper Addresses
+    #   cisco.ios.ios_config:
+    #     lines:
+    #       - ip helper-address {{ item.helper }}
+    #     parents: interface {{ item.interface }}
+    #   with_items: "{{ dhcp_interfaces }}"
 
-    - name: Gather EOS Facts
-      arista.eos.eos_facts:
-        gather_subset: all
-        gather_network_resources: all
-      register: eos_facts
+    - name: Gather IOS Facts
+      cisco.ios.ios_facts:
+        gather_subset: min
+        gather_network_resources: interfaces
+      register: ios_facts
 
-    - name: Print EOS Facts
+    # - name: Set Fact for Switch Virtual Interfaces
+    #   loop: "{{ ansible_facts.network_resources.interfaces }}"
+    #   when: '"Vlan" in item.name'
+    #   ansible.builtin.set_fact:
+    #     svi_list: "{{ svi_list | default([]) + [ item.name | string] }}"
+
+    - name: Set Fact for Switch Virtual Interfaces
+      loop: "{{ ansible_facts.network_resources.interfaces }}"
+      when: '"Vlan" in item.name'
+      cisco.ios.ios_command:
+        commands: "sho run int {{ item.name }}"
+      register: svi_interfaces
+
+    - name: Print Switch Virtual Interfaces
       ansible.builtin.debug:
-        var: ansible_facts
+        msg: "{{ svi_interfaces }}"
+
