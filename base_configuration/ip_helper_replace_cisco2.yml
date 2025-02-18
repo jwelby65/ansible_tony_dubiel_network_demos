@@ -1,0 +1,31 @@
+---
+- name: Configure VLANs
+  hosts: cisco
+  gather_facts: false
+  vars:
+    ip_helper_search: "{{ _ip_helper_search | default('10.1.21.9') }}"
+    new_ip_helper_address: "{{ _new_ip_helper_address | default('10.1.22.10') }}"
+  tasks:
+
+    - name: Get ip interfaces from host
+      ansible.netcommon.cli_command:
+        command: "sho ip interface"
+      register: cisco_ip_interfaces
+
+    - name: "Parse CLI Output from 'show ip interface'"
+      vars:
+        template: "/usr/local/lib/python3.9/site-packages/ntc_templates/templates/cisco_ios_show_ip_interface.textfsm"
+      ansible.builtin.set_fact:
+        interfaces_parsed: "{{ cisco_ip_interfaces.stdout | ansible.netcommon.parse_cli_textfsm(template) }}"
+
+    - name: Configure IP Helper Addresses
+      loop: "{{ interfaces_parsed }}"
+      loop_control:
+        loop_var: interface_svi
+      when: interface_svi.IP_HELPER is contains(ip_helper_search)
+      cisco.ios.ios_config:
+        lines:
+          - ip helper-address {{ new_ip_helper_address }}
+        parents: interface {{ interface_svi.INTERFACE }}
+
+...
