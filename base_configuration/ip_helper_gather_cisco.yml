@@ -1,0 +1,51 @@
+---
+- name: Configure VLANs
+  hosts: arista
+  gather_facts: false
+
+  tasks:
+
+    - name: Use vlans resource module
+      arista.eos.eos_vlans:
+        state: merged
+        config:
+          - name: desktops
+            vlan_id: 20
+          - name: servers
+            vlan_id: 30
+          - name: printers
+            vlan_id: 40
+          - name: DMZ
+            vlan_id: 50
+
+    - name: Merge provided configuration with device configuration.
+      arista.eos.eos_l3_interfaces:
+        config:
+          - name: vlan20
+            ipv4:
+              - address: 198.51.100.14/24
+          - name: vlan30
+            ipv4:
+              - address: 203.0.113.27/24
+          - name: vlan40
+            ipv4:
+              - address: 203.0.114.27/24
+        state: merged
+
+
+    - name: Configure IP Helper Addresses
+      arista.eos.eos_config:
+        lines:
+          - ip helper-address {{ item.helper }}
+        parents: interface {{ item.interface }}
+      with_items: "{{ dhcp_interfaces }}"
+
+    - name: Gather EOS Facts
+      arista.eos.eos_facts:
+        gather_subset: all
+        gather_network_resources: all
+      register: eos_facts
+
+    - name: Print EOS Facts
+      ansible.builtin.debug:
+        var: ansible_facts
