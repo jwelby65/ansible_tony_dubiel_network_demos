@@ -4,7 +4,7 @@
   gather_facts: false
   vars:
     ip_helper_search: "{{ _ip_helper_search | default('10.1.21.9') }}"
-    new_ip_helper_address: "{{ _new_ip_helper_address | default()'10.1.22.10') }}"
+    new_ip_helper_address: "{{ _new_ip_helper_address | default('10.1.22.10') }}"
   tasks:
 
     - name: Gather IOS Facts
