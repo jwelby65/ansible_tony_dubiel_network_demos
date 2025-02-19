@@ -1,0 +1,15 @@
+---
+- name: Configure VLANs
+  hosts: cisco
+  gather_facts: false
+
+  tasks:
+    - name: Gather IOS Facts
+      cisco.ios.ios_facts:
+        gather_subset: min
+        gather_network_resources: interfaces
+      register: ios_facts
+
+    - name: Debug IOS Facts
+      ansible.builtin.debug:
+        var: ios_facts
