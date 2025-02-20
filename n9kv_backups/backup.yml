@@ -64,13 +64,13 @@
       delegate_to: localhost
       run_once: true
 
-    - name: Create a job-template - Network-Git-9kv-Diff
+    - name: Create a job-template - {{ job_template_diff }}
       ansible.controller.job_template:
-        name: "Network-Git-9kv-Diff"
+        name: "{{ job_template_diff }}"
         organization: "Red Hat network organization"
         inventory: "Workshop Inventory"
-        project: "Student Project"
-        playbook: "clab_n9kv/diff.yml"
+        project: "{{ ansible_project }}"
+        playbook: "{{ play_dir }}/diff.yml"
         credentials:
           - "Workshop Credential"
         execution_environment: "Validated Network"
@@ -79,6 +79,7 @@
         extra_vars:
            url: "{{ url }}"
            dir_path: "{{ dir_path }}"
+           gitlab_project: "{{ gitlab_project }}"
         survey_enabled: true
         survey_spec:
           name: ""
@@ -123,19 +124,20 @@
       run_once: true
       #ignore_errors: true
 
-    - name: Create a job-template - Network-Git-N9kv-Restore
+    - name: Create a job-template - {{ job_template_restore }}
       ansible.controller.job_template:
-        name: "Network-Git-N9kv-Restore"
+        name: "{{ job_template_restore }}"
         organization: "Red Hat network organization"
         inventory: "Workshop Inventory"
-        project: "Student Project"
-        playbook: "clab_n9kv/restore.yml"
+        project: "{{ ansible_project }}"
+        playbook: "{{ play_dir }}/restore.yml"
         credentials:
           - "Workshop Credential"
         execution_environment: "Validated Network"
         extra_vars:
            url: "{{ url }}"
            dir_path: "{{ dir_path }}"
+           gitlab_project: "{{ gitlab_project }}"
         state: "present"
         survey_enabled: true
         survey_spec:

@@ -4,6 +4,7 @@
   gather_facts: True
   vars:
     #ansible_network_cli_ssh_type: paramiko
+    #gitlab_project: network-demos-repo
 
   tasks:
     - debug:
@@ -30,7 +31,7 @@
 
     - name: copy from server to device
       cisco.nxos.nxos_file_copy:
-        local_file: '/tmp/network-demos-repo/network_backup_files/{{inventory_hostname}}.txt'
+        local_file: '/tmp/{{gitlab_project}}/network_backup_files/{{inventory_hostname}}.txt'
         remote_file: startup-replace
       when: inventory_hostname in groups['n9kv'] 
       
