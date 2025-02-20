@@ -2,9 +2,6 @@
 - name: Restore Router Configs from Gitea in Branches
   hosts: "{{ _group }}"
   gather_facts: True
-  vars:
-    #ansible_network_cli_ssh_type: paramiko
-    #gitlab_project: network-demos-repo
 
   tasks:
     - debug:
