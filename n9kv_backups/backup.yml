@@ -38,7 +38,7 @@
       delegate_to: localhost
       run_once: true
 
-#Prepare for Intent and Restore
+#Prepare for Diff and Restore
 - name: Prepare Branches for Intent and Restore
   hosts: "{{ _group }}"
   gather_facts: False
