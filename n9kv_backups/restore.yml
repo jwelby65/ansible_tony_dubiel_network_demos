@@ -28,8 +28,8 @@
 
     - name: copy from server to device
       cisco.nxos.nxos_file_copy:
-        local_file: '/tmp/{{gitlab_project}}/network_backup_files/{{inventory_hostname}}.txt'
-        remote_file: startup-replace
+        local_file: '/tmp/{{gitlab_project}}/network_backup_files/{{ inventory_hostname }}.txt'
+        remote_file: '{{ inventory_hostname }}-startup-replace-{{ branch_name }}'
       when: inventory_hostname in groups['n9kv'] 
       
     - name: Overwrite startup config - archive
@@ -41,9 +41,19 @@
     - name: Overwrite startup config - overwrite
       cisco.ios.ios_command:
         commands:
-         - command: 'configure replace bootflash:///startup-replace'
+         - command: 'configure replace bootflash:///{{ inventory_hostname }}-startup-replace-{{ branch_name }}'
       when: inventory_hostname in groups['n9kv']
-        
+
+    - name: run command to remove {{ inventory_hostname }}-startup-replace-{{ branch_name }}
+      cisco.nxos.nxos_command:
+        commands:
+         - configure terminal
+         - command: delete bootflash:{{ inventory_hostname }}-startup-replace-{{ branch_name }}
+           prompt: 'Do you want to delete' 
+           answer: y
+      when: inventory_hostname in groups['n9kv']
+
+   
    
       
   
