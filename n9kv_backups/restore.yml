@@ -15,7 +15,7 @@
           url: "{{ url }}"
         parent_directory: /tmp/
         branch:
-          name: "{{branch_name}}"
+          name: "{{ branch_name }}"
           duplicate_detection: no  
       delegate_to: "localhost"
       run_once: true
