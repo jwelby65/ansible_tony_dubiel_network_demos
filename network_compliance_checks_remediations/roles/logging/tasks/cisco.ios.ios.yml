@@ -3,7 +3,7 @@
   cisco.ios.ios_logging_global:
     config: "{{ logging_ios }}"   
     state: replaced
-  notify: logging_diff.before compliance violation
+  notify: Logging compliance violation
   register: logging_diff
 
 - ansible.builtin.debug:
