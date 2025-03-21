@@ -1,24 +1,26 @@
 ---
 - name: Backup Router Configs to Gitea in Branches
-  hosts:
-    - localhost
-    - cisco
-    - arista
-    - juniper
-  gather_facts: True
+  hosts: "{{ _group }}" 
+  gather_facts: false
 
   tasks:
+    - name: Grab Current Time
+      ansible.builtin.setup:
+      delegate_to: localhost
+      run_once: true
+  
     - name: Retrieve a repository from a distant location and make it available to the local EE
       ansible.scm.git_retrieve:
         origin:
-          url: "http://gitea:gitea@ansible-1:3000/gitea/network-demos-repo.git"
+          url: "http://gitea:{{password}}@aap:3000/gitea/network-demos-repo.git"
         parent_directory: /tmp/
         branch:
           name: "{{ branch_name | default ('ansible-{play_name}') }}-{{ansible_date_time.iso8601_basic_short}}"
           duplicate_detection: no
       register: repository
-      when: inventory_hostname == 'localhost'
-
+      delegate_to: localhost
+      run_once: true
+   
     - name: Network Backup and Resource Manager
       ansible.builtin.include_role:
         name: network.backup.run
@@ -28,7 +30,6 @@
         type: full
         data_store:
           local: "/tmp/network-demos-repo/network_backup_files"
-      when: inventory_hostname != 'localhost'
 
     - name: Publish the changes
       ansible.scm.git_publish:
@@ -37,35 +38,34 @@
         user:
           name: "{{ username }}"
           email: "{{ email }}"
-      when: inventory_hostname == 'localhost'
+      delegate_to: localhost
+      run_once: true
 
 #Prepare for Intent and Restore
 - name: Prepare Branches for Intent and Restore
-  hosts:
-    - localhost
-    - cisco
-    - arista
-    - juniper
+  hosts: "{{ _group }}"
   gather_facts: False
 
   tasks:
     - name: Retrieve a repository from a distant location and make it available to the local EE
       ansible.scm.git_retrieve:
         origin:
-          url: "http://gitea:gitea@ansible-1:3000/gitea/network-demos-repo.git"
+          url: "http://gitea:gitea@aap:3000/gitea/network-demos-repo.git"
         parent_directory: /tmp/
         branch:
           name: "{{ branch_name | default ('ansible-{play_name}') }}-{{ansible_date_time.iso8601_basic_short}}"
           duplicate_detection: no
       register: repository
-      when: inventory_hostname == 'localhost'
+      delegate_to: localhost
+      run_once: true
 
     - name: List the Branches
       ansible.builtin.shell:
         cmd: "git branch -r"
         chdir: /tmp/network-demos-repo/
-      when: inventory_hostname == 'localhost'
       register: branches
+      delegate_to: localhost
+      run_once: true
 
     - name: Create a job-template - Network-Git-Intent
       ansible.controller.job_template:
@@ -76,6 +76,7 @@
         playbook: "network_backups_git/intended.yml"
         credentials:
           - "Workshop Credential"
+          - "Gitea Credential"
         execution_environment: "Validated Network"
         state: "present"
         diff_mode: true
@@ -121,8 +122,9 @@
                 - cisco
                 - arista
                 - juniper
-      when: inventory_hostname == 'localhost'
-      ignore_errors: true
+      delegate_to: localhost
+      run_once: true
+      #ignore_errors: true
 
     - name: Create a job-template - Network-Git-Restore
       ansible.controller.job_template:
@@ -133,6 +135,7 @@
         playbook: "network_backups_git/restore.yml"
         credentials:
           - "Workshop Credential"
+          - "Gitea Credential"
         execution_environment: "Validated Network"
         state: "present"
         survey_enabled: true
@@ -177,5 +180,6 @@
                 - cisco
                 - arista
                 - juniper
-      when: inventory_hostname == 'localhost'
-      ignore_errors: true
+      delegate_to: localhost
+      run_once: true
+      #ignore_errors: true
