@@ -15,6 +15,7 @@ logging_ios:
   monitor:
     severity: warnings
   snmp_trap:
+  - alerts
   - errors
   - critical
   - emergencies
