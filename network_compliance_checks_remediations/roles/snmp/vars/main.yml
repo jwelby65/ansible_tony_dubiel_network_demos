@@ -7,9 +7,6 @@ snmp_ios:
     - username: V3USER
       group: V3GROUP
       version: v3
-    - username: V3USER
-      version: v3
-      group: V3GROUP
   groups:
     - group: V3GROUP
       version: v3
