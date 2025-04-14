@@ -13,14 +13,12 @@ snmp_ios:
   groups:
     - group: V3GROUP
       version: v3
-      version_option: auth
       read: V3READ
       write: V3WRITE
   hosts:
     - host: 1.1.1.1
       community_string: V3USER
       version: '3'
-      version_option: auth
    # authentication:
    #   password: snmpauthpass
    #   algorithm: sha
