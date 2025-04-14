@@ -19,15 +19,7 @@ snmp_ios:
     - host: 1.1.1.1
       community_string: V3USER
       version: '3'
-   # authentication:
-   #   password: snmpauthpass
-   #   algorithm: sha
-   # encryption:
-   #   password: snmpprevpass
-   #   priv: aes
-   #   priv_option: 256
-
-
+   
 # Arista Compliance
 snmp_eos:
   groups:
@@ -45,15 +37,6 @@ snmp_eos:
      authentication: true
   users:
   - user: V3USER 
-    #auth:
-    #  algorithm: sha
-    #  auth_passphrase:  snmpauthpass
-    #  group: V3GROUP
-    #  localized: 
-    #  algorithm: sha
-    #  auth_passphrase:  snmpauthpass
-    #  encryption: aes   
-    #  priv_passphrase: snmpprevpass
 
 # Juniper Compliance              
 snmp_junos:
@@ -65,9 +48,4 @@ snmp_junos:
        users:
        - name: V3USER
          authentication_none: true
-         #authentication_sha:
-         # key: snmpauthpass
-         # password: snmpauthpass
-         #privacy_aes128:
-         # key: snmpprevpass
-         # password: snmpprevpass
+       
