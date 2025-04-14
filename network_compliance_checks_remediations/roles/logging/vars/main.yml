@@ -18,7 +18,7 @@ logging_ios:
   - errors
   - critical
   - emergencies
-  - logging snmp-trap warnings
+  - warnings
   trap: errors
   userinfo: True
  
