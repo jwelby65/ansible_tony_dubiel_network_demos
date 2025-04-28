@@ -12,7 +12,7 @@
     - name: Retrieve a repository from a distant location and make it available to the local EE
       ansible.scm.git_retrieve:
         origin:
-          url: "http://gitea:{{password}}@aap:3000/gitea/network-demos-repo.git"
+          url: "http://gitea:{{password}}@ansible-1:3000/gitea/network-demos-repo.git"
         parent_directory: /tmp/
         branch:
           name: "{{ branch_name | default ('ansible-{play_name}') }}-{{ansible_date_time.iso8601_basic_short}}"
@@ -50,7 +50,7 @@
     - name: Retrieve a repository from a distant location and make it available to the local EE
       ansible.scm.git_retrieve:
         origin:
-          url: "http://gitea:gitea@aap:3000/gitea/network-demos-repo.git"
+          url: "http://gitea:{{pasword}}@ansible-1:3000/gitea/network-demos-repo.git"
         parent_directory: /tmp/
         branch:
           name: "{{ branch_name | default ('ansible-{play_name}') }}-{{ansible_date_time.iso8601_basic_short}}"
