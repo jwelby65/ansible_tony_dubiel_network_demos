@@ -175,7 +175,7 @@ table.net_info td {
 
 p.expandclass:hover {
     text-decoration: underline;
-    color: #EE0000;
+    color: #171988;
     cursor: pointer;
 }
 
@@ -183,8 +183,8 @@ p.expandclass:hover {
 }
 
 .ui-state-active, .ui-widget-content .ui-state-active, .ui-widget-header .ui-state-active, a.ui-button:active, .ui-button:active, .ui-button.ui-state-active:hover {
-    border: 1px solid #5F0000;
-    background: #EE0000;
+    border: 1px solid #b0b4ab;
+    background: #b0b4ab;
 }
 
 div#net_content {
