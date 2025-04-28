@@ -127,15 +127,27 @@ example output:
 ### Checkout branch in vscode terminal
 Please note, your timestamp will be different for `intitial_config`
 ~~~
+$ git checkout <your_branch>
+~~~
+Do not add `origin/`. See below
+~~~
 [student@ansible-1 network-demos-repo]$ git checkout initial_config-2024-01-29T173838.717897
 Switched to a new branch 'initial_config-2024-01-29T173838.717897'
 ~~~
 ### List the network_backup_files to the branch
 ~~~
+ls network_backup_files/
+~~~
+Output
+~~~
 [student@ansible-1 network-demos-repo]$ ls network_backup_files/
 rtr1.txt  rtr2.txt  rtr3.txt  rtr4.txt
 ~~~
 ### Cat a config file to review
+~~~
+cat network_backup_files/rtr1.txt 
+~~~
+Output
 ~~~
 [student@ansible-1 network-demos-repo]$ cat network_backup_files/rtr1.txt 
 Building configuration...
@@ -153,7 +165,7 @@ Truncated
 ### Checkout master branch
 It's important to return to the master branch !!!!!!!
 ~~~
-$ git checkout master
+git checkout master
 ~~~
 
 # Network Intended GIT
