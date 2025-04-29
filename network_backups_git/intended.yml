@@ -28,9 +28,11 @@
       when: inventory_hostname in groups['arista']
       register: differ
       changed_when: differ.diff != 0
+      ignore_errors: true
 
     - name: Diff against juniper junos configuration
       junipernetworks.junos.junos_config:
         src: /tmp/network-demos-repo/network_backup_files/{{ inventory_hostname }}.txt
         check_commit: true
       when: inventory_hostname in groups['juniper']
+      ignore_errors: true
