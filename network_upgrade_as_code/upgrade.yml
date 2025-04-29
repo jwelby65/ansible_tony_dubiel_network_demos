@@ -1,12 +1,18 @@
 ---
-- name: Playbook to upgrade router 
+- name: Playbook to upgrade .bin and packages to router bootflash
   hosts: rtr1
-  gather_facts: False
+  gather_facts: True
   vars:
    new_version: "{{ image_upgrade }}" 
+   #17.15.01a
+
    new_image_ios: "c8000v-universalk9.{{ new_version }}.SPA.bin" 
 
   tasks:
+
+  - name: Set current Cat8kv version as variable
+    ansible.builtin.set_fact:
+      current_ios_ver: "{{ ansible_facts.net_version }}"
 
   - name: change boot system to load new image next reload
     cisco.ios.ios_config:
@@ -15,13 +21,15 @@
       before:
        - 'no boot system'
       save_when: always
+    when: current_ios_ver != new_version
 
   - name: check if correct image still exist in bootflash, if not FAIL the playbook
     ios_command:
       commands: 'dir bootflash: | include {{ new_image_ios }}'
     register: check_image
     failed_when: check_image.stdout[0].find( new_image_ios )  == -1
- 
+    when: current_ios_ver != new_image_ios
+
   - name: install new version with activate and commit
     vars:
       ansible_command_timeout: 1200
@@ -33,38 +41,28 @@
           answer: 
           - 'y'
     register: install_activate_output
+    when: current_ios_ver != new_version
    
   - debug:
       var: install_activate_output.stdout_lines
+    when: current_ios_ver != new_version
 
-  - name: waiting for reboot
-    wait_for:
-      host: "{{ ansible_host }}"
-      port: 22
+  - name: Waiting for reboot
+    ansible.builtin.wait_for_connection:
       delay: 60
-      timeout: 350
-    connection: network_cli
+      timeout: 600
+    when: current_ios_ver != new_version
     
-- name: Playbook to confirm bootloader after reload
-  hosts: rtr1
-  gather_facts: False
-  vars:
-   new_version: "{{ image_upgrade }}" 
-   new_image_ios: "c8000v-universalk9.{{ new_version }}.SPA.bin" 
+  - name: Reset ssh connection 
+    ansible.builtin.meta: reset_connection
 
-  tasks:
-
-  - name: show bootloader config
-    cisco.ios.ios_command:
-      commands: 'sh version'
-    register: version2
-
-  - name: assert bootloader config changed
-    ansible.builtin.assert:
-      that: 
-        - "new_version in version2['stdout'][0]"
-      fail_msg: "{{new_version}} is not present"
-      success_msg: "{{new_version}} is present"
+  - name: Gather current software version
+    cisco.ios.ios_facts:
   
-    
-
+  - name: Assert that switch is running with the target version {{ new_image_ios }} 
+    ansible.builtin.assert:
+        quiet: no
+        success_msg: "{{ inventory_hostname }} is running {{ new_image_ios }}"
+        fail_msg: "Failed to upgrade the {{ inventory_hostname }}, it is still runninng {{ current_ios_ver }}"
+        that:
+          - "ansible_facts['net_version']  == new_version"
