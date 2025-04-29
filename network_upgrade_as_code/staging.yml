@@ -1,11 +1,14 @@
 ---
-- name: Playbook to stage/scp router bootflash
+- name: Playbook to stage/scp .bin to router bootflash
   hosts: rtr1 
   gather_facts: False
   vars:
    new_version: "{{ image_staging }}" 
+   #17.15.01a
    new_image_ios: "c8000v-universalk9.{{ new_version }}.SPA.bin" 
    ansible_network_cli_ssh_type: paramiko
+   sha_hash: 1627b090a42872b9b92d5fdd31f69356bf0f766cd24bcd2ccdc3c1b1bf642d965057288e49ecba96d8d683ecfc116c9a2f7381c739d60c23380ada498cea9f76
+   
 
   tasks:
 
@@ -15,7 +18,7 @@
       - ip scp server enable
       - ip ssh window-size 131072 
       - ip tcp window-size 131072
-
+    
   - name: check for old files and remove them if found
     cisco.ios.ios_command:
       commands:
@@ -48,11 +51,6 @@
     - check_image.stdout[0].find( new_image_ios )  == -1
     - inventory_hostname in groups['cisco']
   
-  - name: Set SHA512 Checksum for 17.15.01a
-    ansible.builtin.set_fact:
-      sha_hash: 1627b090a42872b9b92d5fdd31f69356bf0f766cd24bcd2ccdc3c1b1bf642d965057288e49ecba96d8d683ecfc116c9a2f7381c739d60c23380ada498cea9f76
-    when: new_version == "17.15.01a"
-
   - name: Verify SHA512 Hash of Image File
     vars:
       ansible_command_timeout: 1200
