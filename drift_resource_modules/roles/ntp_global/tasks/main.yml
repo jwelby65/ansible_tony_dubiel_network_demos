@@ -13,6 +13,7 @@
     after: "{{ hostvars[inventory_hostname]['ntp_global'] }}"
   diff: "{{ diffs }}"
   delegate_to: localhost
+  when: diffs == true
 
 
 

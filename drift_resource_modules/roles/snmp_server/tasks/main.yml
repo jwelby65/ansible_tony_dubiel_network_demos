@@ -13,6 +13,7 @@
     after: "{{ hostvars[inventory_hostname]['snmp_server'] }}"
   diff: "{{ diffs }}"
   delegate_to: localhost
+  when: diffs == true
 
 
 

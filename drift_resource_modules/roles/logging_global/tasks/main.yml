@@ -13,3 +13,4 @@
     after: "{{ hostvars[inventory_hostname]['logging_global'] }}"
   diff: "{{ diffs }}"
   delegate_to: localhost
+  when: diffs == true
