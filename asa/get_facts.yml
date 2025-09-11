@@ -1,0 +1,14 @@
+---
+- name: Gather Facts
+  hosts: asa1
+  gather_facts: false
+
+  tasks:
+  
+  - name: Gather all legacy facts
+    cisco.asa.asa_facts:
+      gather_subset: all
+
+  - debug:
+      msg: "{{ ansible_facts }}"
+

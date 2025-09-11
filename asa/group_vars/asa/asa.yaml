@@ -1,0 +1,9 @@
+# Upgrade-specific variables
+asa_image_local_path: "{{ playbook_dir }}/images/"
+#asa_image_filename: "asa9-16-4-smp-k8.bin"
+asa_image_filename: "asa9222-smp-k8.bin"
+asa_image_target_version: "9.22(2)"
+#ansible_network_cli_ssh_type: paramiko
+# Get this from Cisco's website or by running 'md5sum' on the local file
+#asa_image_md5_checksum: "1686fa3a57d96b5ff1bc7de20fa8ca30d04156f3bc08379b988e2fda2517e464c807ed7b83228f88d17f2e9202c00a18d999d746d55bec5aeb2a2dbdc791d2ff"
+asa_image_md5_checksum: "c708a71ec237774cd4e4306dd547a899fca20630b00a94b4832d03404c73c68aa478a05119002d25b90b5cbf4bf3b794159948e38287267c5713e17c9b791808"

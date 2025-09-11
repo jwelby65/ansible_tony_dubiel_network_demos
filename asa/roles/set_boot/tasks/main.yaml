@@ -1,0 +1,22 @@
+---
+- name: SET BOOT | Clear any old boot system commands
+  cisco.asa.asa_config:
+    lines:
+      - no boot system disk0:/asa*.bin
+    match: line
+    replace: block
+
+- name: SET BOOT | Set the new boot system image
+  cisco.asa.asa_config:
+    lines:
+      - boot system disk0:/{{ asa_image_filename }}
+
+- name: SET BOOT | Save the configuration
+  cisco.asa.asa_command:
+    commands:
+      - write memory
+  register: save_config_output
+
+- name: SET BOOT | Display save result
+  ansible.builtin.debug:
+    msg: "{{ save_config_output.stdout[0] }}"

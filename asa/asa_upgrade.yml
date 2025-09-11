@@ -1,0 +1,11 @@
+---
+- name: Upgrade Cisco ASA Firmware
+  hosts: asa
+  gather_facts: false
+
+  roles:
+    #- ../roles/prechecks
+    #- ../roles/copy_image
+    - ../roles/set_boot
+    - ../roles/reload
+    - ../roles/postchecks
