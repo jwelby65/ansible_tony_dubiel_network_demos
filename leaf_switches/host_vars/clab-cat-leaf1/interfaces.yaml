@@ -1,0 +1,41 @@
+interfaces:
+-   enabled: true
+    name: GigabitEthernet0/0
+-   enabled: true
+    mode: layer3
+    name: GigabitEthernet1/0/1
+-   description: IP_CAMERA_INTERFACE
+    template: IP_CAMERA_INTERFACE_TEMPLATE
+    enabled: true
+    name: GigabitEthernet1/0/2
+-   description: IP_PHONE_INTERFACE
+    template: IP_PHONE_INTERFACE_TEMPLATE
+    enabled: true
+    name: GigabitEthernet1/0/3
+-   description: PORT_SECURITY_INTERFACE
+    template: PORT_SECURITY_TEMPLATE
+    enabled: true
+    name: GigabitEthernet1/0/4
+-   description: Standard Access Ports
+    enabled: true
+    name: GigabitEthernet1/0/5
+-   description: PRIVATE_VLAN_INTERFACE
+    enabled: true
+    name: GigabitEthernet1/0/6
+-   description: PRIVATE_VLAN_INTERFACE
+    template: PRIVATE_VLAN_COMMUNITY_TEMPLATE
+    enabled: true
+    name: GigabitEthernet1/0/7
+-   description: Uplink Trunk
+    enabled: true
+    name: GigabitEthernet1/0/8
+-   enabled: true
+    name: Loopback0
+-   enabled: true
+    name: Loopback1
+-   enabled: false
+    name: Vlan1
+-   enabled: true
+    name: Vlan10
+-   enabled: true
+    name: Vlan3000

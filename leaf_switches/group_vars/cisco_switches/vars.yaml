@@ -1,0 +1,24 @@
+---
+ansible_connection: network_cli
+ansible_network_os: cisco.ios.ios
+ios_vlans:
+    - vlan_id: 100
+      name: PVLAN_PRIMARY
+      private_vlan:
+        # This corresponds to the 'private-vlan primary' command
+        type: primary
+        # This corresponds to the 'private-vlan association 101,102' command
+        associated:
+          - 101
+          - 102
+    - vlan_id: 101
+      name: PVLAN_COMMUNITY
+      private_vlan:
+        type: community
+    - vlan_id: 10
+      name: VLAN_10
+    - vlan_id: 20
+      name: VLAN_20
+    - vlan_id: 30
+      name: VLAN_30
+    
