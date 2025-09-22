@@ -1,0 +1,42 @@
+#Port Security
+{% for port in ports %}
+interface {{ port.name }}
+ switchport port-security
+ switchport port-security mac-address maximum 1
+ switchport port-security violation protect
+{% endfor %}
+# IP Camera
+{% for camera in cameras %}
+interface {{ camera.name }}
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ switchport mode access
+ switchport port-security
+{% endfor %}
+# IP Phone
+{% for phone in phones %}
+interface {{ phone.name }}
+ switchport port-security
+ switchport port-security mac-address maximum 2
+ switchport port-security violation protect
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ switchport mode access
+{% endfor %}
+vlan 101
+ private-vlan community primary vlan 100
+{% for prom in promiscuous %}
+interface {{ prom.name }}
+ switchport private-vlan mapping 100 101
+ spanning-tree portfast
+{% endfor %}
+{% for com in community %}
+interface {{ com.name }}
+ switchport private-vlan host-association 100 101
+ spanning-tree portfast
+{% endfor %}
+
+   
+
+
+

@@ -12,7 +12,6 @@ l3_interfaces:
 -   name: GigabitEthernet1/0/6
 -   name: GigabitEthernet1/0/7
 -   name: GigabitEthernet1/0/8
--   name: Loopback0
 -   name: Loopback1
 -   autostate: true
     name: Vlan1

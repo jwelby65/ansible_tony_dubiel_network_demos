@@ -1,0 +1,39 @@
+---
+- name: Configure Arista Switch Ports
+  hosts: 
+  - arista_switches
+  gather_facts: false
+
+  tasks:
+
+  - name: Configure Vlans
+    arista.eos.eos_vlans:
+      config: "{{ eos_vlans }}"
+      state: replaced
+  
+  - name: Configure interfaces
+    arista.eos.interfaces:
+      config: "{{ interfaces }}"
+      state: replaced
+
+  - name: Configure l2_interfaces
+    arista.eos.l2_interfaces:
+      config: "{{ l2_interfaces }}"
+      state: replaced
+
+  - name: Configure l3_interfaces
+    arista.eos.l3_interfaces:
+      config: "{{ l3_interfaces }}"
+      state: replaced
+#Templates
+  - name: Configure Templates
+    arista.eos.eos_config:
+      src: templates/TEMPLATE.j2
+
+  
+    
+
+
+
+ 
+    

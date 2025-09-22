@@ -1,6 +1,9 @@
 ---
 - name: Create configuration files from the resource modules
-  hosts: cisco_switches, localhost
+  hosts: 
+   #- cisco_switches
+   - localhost
+   - arista_switches
   gather_facts: false
   tasks:
     - name: Retrieve a repository from a distant location and make it available to the local EE

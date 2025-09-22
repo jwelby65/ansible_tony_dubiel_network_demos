@@ -1,0 +1,64 @@
+interfaces:
+-   description: To Spine
+    enabled: true
+    mode: layer3
+    name: Ethernet1
+-   description: IP_CAMERA_INTERFACE
+    enabled: true
+    name: Ethernet2
+-   description: Access Vlan 10 Ports
+    enabled: true
+    name: Ethernet3
+-   description: PORT_SECURITY_INTERFACE
+    enabled: true
+    name: Ethernet4
+-   description: Access Vlan 10 Ports
+    enabled: true
+    name: Ethernet5
+-   description: Access Vlan 10 Ports
+    enabled: true
+    name: Ethernet6
+-   description: Access Vlan 10 Ports
+    enabled: true
+    name: Ethernet7
+-   description: Access Vlan 10 Ports
+    enabled: true
+    name: Ethernet8
+-   description: Access Vlan 10 Ports
+    enabled: true
+    name: Ethernet9
+-   description: Access Vlan 10 Ports
+    enabled: true
+    name: Ethernet10
+-   description: Access Vlan 10 Ports
+    enabled: true
+    name: Ethernet11
+-   description: IP_PHONE_INTERFACE
+    enabled: true
+    name: Ethernet12
+-   description: IP_PHONE_INTERFACE
+    enabled: true
+    name: Ethernet13
+-   description: Access Vlan 20 Ports
+    enabled: true
+    name: Ethernet14
+-   description: Access Vlan 20 Ports
+    enabled: true
+    name: Ethernet15
+-   description: Access Vlan 20 Ports
+    enabled: true
+    name: Ethernet16
+-   description: Access Vlan 20 Ports
+    enabled: true
+    name: Ethernet17
+-   description: PRIVATE_VLAN_PROMISCUOUS
+    enabled: true
+    name: Ethernet18
+-   description: PRIVATE_VLAN_COMMUNITY
+    enabled: true
+    name: Ethernet19
+-   description: Uplink Trunk
+    enabled: true
+    name: Ethernet20
+-   enabled: true
+    name: Management1
