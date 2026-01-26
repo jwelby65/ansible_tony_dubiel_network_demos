@@ -1,0 +1,48 @@
+---
+- name: Device Query
+  hosts: dnac_servers
+  vars_files:
+    - vars/vars.yml
+  vars:
+    get_devices_url: "https://{{dnac_host}}:{{dnac_port}}/dna/intent/api/v1/network-device"
+    auth_url: "https://{{dnac_host}}:{{dnac_port}}/dna/system/api/v1/auth/token"
+    deviceID_lookup: "{{playbook_dir}}/DEVICE_ID_LOOKUP.yaml"
+  gather_facts: no
+  connection: local
+  tasks:
+   
+    - name: Authenticate to DNAC 
+      uri:
+        url: "{{auth_url}}"
+        method: POST
+        user: "{{dnac_username}}"
+        password: "{{dnac_password}}"
+        headers:
+          Content-Type: "application/json"
+          Accept: "application/json"
+        status_code: 200
+        force_basic_auth: yes
+        validate_certs: "{{dnac_verify}}"
+      register: auth_response
+
+    - name: Get list of devices
+      uri:
+        url: "{{get_devices_url}}"
+        method: GET
+        validate_certs: "{{dnac_verify}}"
+        headers:
+          x-auth-token: "{{auth_response.json.Token}}"
+          Content-Type: "application/json"
+          Accept: "application/json"
+        status_code: 200
+      register: dev_list
+   
+    - name: Current DNAC Device List (Combined)
+      debug:
+        msg: "Hostname: {{ item.hostname }} --- IP: {{ item.managementIpAddress }}"
+      loop: "{{ dev_list.json.response }}"
+      loop_control:
+        label: "{{ item.hostname }}" # Makes the Ansible output cleaner
+
+     
+                                 

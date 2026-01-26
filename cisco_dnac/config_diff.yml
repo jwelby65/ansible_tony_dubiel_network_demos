@@ -1,0 +1,69 @@
+- name: Prepare to compare config for drift
+  hosts: 
+    - dnac_servers
+  
+  gather_facts: false
+  vars_files:
+    - vars/vars.yml
+  connection: local
+  tasks:
+
+  - name: Retrieve a repository from a distant location and make it available to the local EE
+    ansible.scm.git_retrieve:
+          origin:
+            url: "http://gitea:{{password}}@aap.example.org:3000/gitea/network-demos-repo.git"
+          parent_directory: /tmp/
+          branch:
+            name: "master"
+            duplicate_detection: no
+    register: repository
+    delegate_to: localhost
+    run_once: true
+
+  - name: Remove previous compare_device
+    ansible.builtin.file:
+      state: absent
+      path: "{{ repository['path'] }}/cisco_dnac/compare_device/"
+
+  - debug: 
+      msg: "{{ host_list | split ('-') | last | trim }}"
+
+  - name: Take backup of devices
+    cisco.dnac.device_configs_backup_workflow_manager:
+      dnac_host: "{{dnac_host}}"
+      dnac_username: "{{dnac_username}}"
+      dnac_password: "{{dnac_password}}"
+      dnac_verify: "{{dnac_verify}}"
+      dnac_port: "{{dnac_port}}"
+      dnac_version: "{{dnac_version}}"
+      dnac_debug: "{{dnac_debug}}"
+      dnac_log: true
+      dnac_log_level: "INFO"
+      state: merged
+      config:
+        - file_path: "{{ repository['path'] }}/cisco_dnac/compare_device/"
+          hostname_list:
+            - "{{ host_list | split ('-') | last | trim }}" 
+
+  - name: Compare before (DNAC) to after (Intended)
+    ansible.builtin.copy:
+      src:  "{{ repository['path'] }}/cisco_dnac/intended_config/{{ host_list }}/RUNNINGCONFIG.cfg"
+      dest: "{{ item }}"
+    diff: true
+    check_mode: true
+    delegate_to: localhost
+    loop: "{{ query('fileglob', repository['path'] + '/cisco_dnac/compare_device/' + host_list + '/*RUNNINGCONFIG.cfg') }}"
+
+  - name: Publish the changes
+    ansible.scm.git_publish:
+      path: "/tmp/network-demos-repo/"
+      token: "{{ password }}"
+      user:
+        name: "{{ username }}"
+        email: "{{ email }}"
+    delegate_to: localhost
+    run_once: true
+
+   
+      
+

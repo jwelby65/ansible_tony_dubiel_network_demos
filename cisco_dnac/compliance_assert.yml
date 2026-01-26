@@ -12,7 +12,7 @@
 - name: Compliance Check "assertion"
   ansible.builtin.assert:
     that:
-      - hostvars[item]['version'] == '17.9.20220318:182713'
+      - hostvars[item]['version'] == sw_version
     fail_msg: "{{ hostvars[item]['inventory_hostname']}} Software version is not compliant"
     success_msg: "{{hostvars[item]['inventory_hostname']}} Software version is compliant"
   when: inventory_hostname in groups['dnac_servers']

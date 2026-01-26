@@ -1,0 +1,51 @@
+- name: DNAC Backups 
+  hosts: dnac_servers
+  vars_files:
+    - vars/vars.yml
+  gather_facts: no
+  connection: local
+  
+  tasks:
+  - name: Retrieve a repository from a distant location and make it available to the local EE
+    ansible.scm.git_retrieve:
+          origin:
+            url: "http://gitea:{{password}}@aap.example.org:3000/gitea/network-demos-repo.git"
+          parent_directory: /tmp/
+          branch:
+            name: "master"
+            duplicate_detection: no
+    register: repository
+    delegate_to: localhost
+    run_once: true
+
+  - name: Take backup of all devices in the Cisco Catalyst Center
+    cisco.dnac.device_configs_backup_workflow_manager:
+      dnac_host: "{{dnac_host}}"
+      dnac_username: "{{dnac_username}}"
+      dnac_password: "{{dnac_password}}"
+      dnac_verify: "{{dnac_verify}}"
+      dnac_port: "{{dnac_port}}"
+      dnac_version: "{{dnac_version}}"
+      dnac_debug: "{{dnac_debug}}"
+      dnac_log: true
+      dnac_log_level: "INFO"
+      state: merged
+      config:
+        - file_path: "{{ repository['path'] }}/cisco_dnac/backup_device/"
+          hostname_list: "{{ device_id }}"
+  - ansible.builtin.command:
+      cmd: 'ls backup_device/'
+    register: result
+
+  - debug:
+      msg: "{{ result }}"
+
+  - name: Publish the changes
+    ansible.scm.git_publish:
+      path: "/tmp/network-demos-repo/"
+      token: "{{ password }}"
+      user:
+        name: "{{ username }}"
+        email: "{{ email }}"
+    delegate_to: localhost
+    run_once: true
