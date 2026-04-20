@@ -1,0 +1,17 @@
+---
+- name: Gather Cisco IOS Facts
+  hosts:
+   - cisco_switches
+   - arista_switches      
+  gather_facts: no
+
+  tasks:
+    - name: Gather all IOS facts
+      cisco.ios.ios_facts:
+        gather_subset: all
+      when: ansible_network_os == 'cisco.ios.ios'
+
+    - name: Gather all EOS facts
+      arista.eos.eos_facts:
+        gather_subset: all
+      when: ansible_network_os == 'arista.eos.eos'

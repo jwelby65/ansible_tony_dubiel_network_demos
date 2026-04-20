@@ -1,0 +1,18 @@
+---
+#Port Security
+ports:
+- name: "Ethernet4"
+#IP Cameras
+cameras:
+- name: "Ethernet2"
+# IP Phones
+phones:
+- name: "Ethernet11-12"
+# Private VLAN Promiscuous port
+promiscuous:
+- name: "Ethernet17"
+# Private VLAN Community port
+community:
+- name: "Ethernet18"
+
+  

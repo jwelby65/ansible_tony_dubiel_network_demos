@@ -1,0 +1,26 @@
+l3_interfaces:
+-   ipv4:
+    -   address: 10.0.0.15/24
+    name: GigabitEthernet0/0
+-   ipv4:
+    -   address: 172.16.12.2/30
+    name: GigabitEthernet1/0/1
+-   name: GigabitEthernet1/0/2
+-   name: GigabitEthernet1/0/3
+-   name: GigabitEthernet1/0/4
+-   name: GigabitEthernet1/0/5
+-   name: GigabitEthernet1/0/6
+-   name: GigabitEthernet1/0/7
+-   name: GigabitEthernet1/0/8
+-   name: Loopback1
+-   autostate: true
+    name: Vlan1
+-   autostate: true
+    ipv4:
+    -   address: 192.168.10.254/24
+    name: Vlan10
+-   autostate: false
+    ipv4:
+    -   source_interface:
+            name: Loopback1
+    name: Vlan3000

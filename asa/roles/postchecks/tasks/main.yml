@@ -1,0 +1,16 @@
+---
+
+- name: POST-CHECKS | Gather ASA version after reload
+  cisco.asa.asa_command:
+    commands:
+      - show version
+  register: show_version_post_output
+
+- name: POST-CHECKS | Display new version
+  ansible.builtin.debug:
+    msg: "New ASA version is {{ show_version_post_output.stdout[0] | regex_search('Version (.*)') }}"
+
+- name: POST-CHECKS | Verify the ASA is on the target version
+  ansible.builtin.fail:
+    msg: "Upgrade FAILED! ASA is not on the target version {{ asa_image_target_version }}."
+  when: "asa_image_target_version not in show_version_post_output.stdout[0]"

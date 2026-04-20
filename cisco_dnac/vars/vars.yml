@@ -1,0 +1,14 @@
+---
+dnac_host: 'sandboxdnac.cisco.com'
+dnac_port: 443
+dnac_username: 'devnetuser'
+#dnac_password: 'Cisco123!' #using credential in AAP
+#dnac_version: 3.1.3.0
+#dnac_version: '2.3.5.3'
+dnac_version: '2.3.7.6'
+dnac_verify: False
+dnac_debug: False
+#### Compliance
+sw_version: '17.12.1prd9'
+host_list:
+ - 10.10.20.175-sw1

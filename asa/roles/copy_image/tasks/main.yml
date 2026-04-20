@@ -1,0 +1,24 @@
+---
+- name: COPY | Transfer ASA image via SCP
+  #ansible.builtin.command: "scp -o HostKeyAlgorithms=+ssh-rsa StrictHostKeyChecking=no {{ asa_image_local_path }}/{{ asa_image_filename }} {{ ansible_user }}@{{ ansible_host }}:disk0:{{ asa_image_filename }}.txt"
+  #delegate_to: localhost 
+  ansible.netcommon.net_put:
+   src: "{{ asa_image_local_path }}/{{ asa_image_filename }}"
+   dest: "disk0:/{{ asa_image_filename }}"
+  
+- name: COPY | Verify MD5 checksum of the copied file
+  cisco.asa.asa_command:
+    commands:
+      - command: "verify /md5 disk0:/{{ asa_image_filename }}"
+        prompt: "[y/n]"
+        answer: "y"
+  register: verify_output
+
+- name: COPY | Display verification output
+  ansible.builtin.debug:
+    msg: "{{ verify_output.stdout[0] }}"
+
+- name: COPY | Fail if checksum does not match
+  ansible.builtin.fail:
+    msg: "MD5 Checksum Mismatch! Expected {{ asa_image_md5_checksum }} but got something else."
+  when: "asa_image_md5_checksum not in verify_output.stdout[0]"

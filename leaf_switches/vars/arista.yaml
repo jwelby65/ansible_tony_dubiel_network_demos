@@ -1,0 +1,131 @@
+---
+vlans:
+- id: vlan 50
+  name: name VLAN50
+- id: vlan 60
+  name: name VLAN60
+- id: vlan 70
+  name: name VLAN70
+- id: vlan 80
+  name: name VLAN80
+- id: vlan 90
+  name: name VLAN90
+
+access_vlan_50:
+ - interface: "interface Ethernet1"
+   config:
+     - description access_vlan_50
+     - switchport access vlan 50
+     - switchport port-security
+     - spanning-tree portfast
+     - spanning-tree bpduguard enable
+ - interface: "interface Ethernet3"
+   config:
+     - description access_vlan_50
+     - switchport access vlan 50
+     - switchport port-security
+     - spanning-tree portfast
+     - spanning-tree bpduguard enable
+ - interface: "interface Ethernet5-8"
+   config:
+     - description access_vlan_50
+     - switchport access vlan 50
+     - switchport port-security
+     - spanning-tree portfast
+     - spanning-tree bpduguard enable
+access_vlan_60:
+ - interface: "interface Ethernet2"
+   config:
+     - description access_vlan_60
+     - switchport access vlan 60
+     - switchport port-security
+     - spanning-tree portfast
+     - spanning-tree bpduguard enable
+ - interface: "interface Ethernet4"
+   config:
+     - description access_vlan_60
+     - switchport access vlan 60
+     - switchport port-security
+     - spanning-tree portfast
+     - spanning-tree bpduguard enable
+ - interface: "interface Ethernet9-10"
+   config:
+     - description access_vlan_60
+     - switchport access vlan 60
+     - switchport port-security
+     - spanning-tree portfast
+     - spanning-tree bpduguard enable
+access_vlan_70:
+ - interface: "interface Ethernet11"
+   config:
+     - description access_vlan_70
+     - switchport access vlan 70
+     - switchport port-security
+     - spanning-tree portfast
+     - spanning-tree bpduguard enable
+ - interface: "interface Ethernet13"
+   config:
+     - description access_vlan_70
+     - switchport mode access
+     - switchport access vlan 70
+     - switchport port-security
+     - spanning-tree portfast
+     - spanning-tree bpduguard enable
+ - interface: "interface Ethernet15-17"
+   config:
+     - description access_vlan_70
+     - switchport access vlan 70
+     - switchport port-security
+     - spanning-tree portfast
+     - spanning-tree bpduguard enable
+access_vlan_80:
+ - interface: "interface Ethernet12"
+   config:
+     - description access_vlan_80
+     - switchport access vlan 80
+     - switchport port-security
+     - spanning-tree portfast
+     - spanning-tree bpduguard enable
+ - interface: "interface Ethernet14"
+   config:
+     - description access_vlan_80
+     - switchport access vlan 80
+     - switchport port-security
+     - spanning-tree portfast
+     - spanning-tree bpduguard enable
+ - interface: "interface Ethernet18-19"
+   config:
+     - description access_vlan_80
+     - switchport access vlan 80
+     - switchport port-security
+     - spanning-tree portfast
+     - spanning-tree bpduguard enable
+uplink:
+ - interface: "interface Ethernet20"
+   config:
+     - description Trunk Uplink
+     - switchport mode trunk
+     - switchport trunk native vlan 90
+     - spanning-tree portfast
+     - spanning-tree bpduguard enable
+ 
+
+
+  
+
+
+
+  
+
+
+
+
+  
+
+
+
+  
+
+
+
+

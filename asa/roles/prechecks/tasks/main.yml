@@ -1,0 +1,25 @@
+---
+- name: PRE-CHECKS | Gather current ASA version
+  cisco.asa.asa_command:
+    commands:
+      - show version
+  register: show_version_output
+
+- name: PRE-CHECKS | Display current version
+  ansible.builtin.debug:
+    msg: "Current ASA version is {{ show_version_output.stdout[0] | regex_search('Version (.*)') }}"
+
+- name: PRE-CHECKS | Fail if already on target version
+  ansible.builtin.fail:
+    msg: "ASA is already on the target version {{ asa_image_target_version }}"
+  when: "asa_image_target_version in show_version_output.stdout[0]"
+
+- name: PRE-CHECKS | Check available space on disk0
+  cisco.asa.asa_command:
+    commands:
+      - 'show disk0: | i bytes free'
+  register: flash_space
+
+- name: PRE-CHECKS | Display available space
+  ansible.builtin.debug:
+    msg: "{{ flash_space.stdout[0] }}"

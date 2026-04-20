@@ -1,0 +1,51 @@
+---
+- name: Configure Arista Switch Ports
+  hosts: 
+  - arista_switches
+  gather_facts: false
+
+  vars_files:
+   - vars/arista.yaml
+
+  tasks:
+
+  - name: Configure Vlans
+    arista.eos.eos_config:
+      parents: "{{ item.id }}"
+      lines: "{{ item.name }}"
+    loop: "{{ vlans }}"
+
+  - name: Configure Access VLAN 50
+    arista.eos.eos_config:
+      parents: "{{ item.interface }}"
+      lines: "{{ item.config }}"
+    loop: "{{ access_vlan_50 }}"
+
+  - name: Configure Access VLAN 60
+    arista.eos.eos_config:
+      parents: "{{ item.interface }}"
+      lines: "{{ item.config }}"
+    loop: "{{ access_vlan_60 }}"
+  
+  - name: Configure Access VLAN 70
+    arista.eos.eos_config:
+      parents: "{{ item.interface }}"
+      lines: "{{ item.config }}"
+    loop: "{{ access_vlan_70 }}"
+  
+  - name: Configure Access VLAN 80
+    arista.eos.eos_config:
+      parents: "{{ item.interface }}"
+      lines: "{{ item.config }}"
+    loop: "{{ access_vlan_80 }}"
+
+  - name: Configure Trunk
+    arista.eos.eos_config:
+      parents: "{{ item.interface }}"
+      lines: "{{ item.config }}"
+    loop: "{{ uplink }}"
+
+
+
+ 
+    

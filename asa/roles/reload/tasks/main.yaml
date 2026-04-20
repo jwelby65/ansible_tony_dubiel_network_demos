@@ -1,0 +1,25 @@
+---
+- name: RELOAD | Reload the ASA to apply the new image
+  asa_command:
+    commands: “reload noconfirm quick”
+  register: reload_result
+  failed_when: false # Prevent the task from failing immediately on connection loss
+  changed_when: "'command timeout triggered' in reload_result.msg"
+  vars:
+    ansible_command_timeout: 30
+  
+- name: Waiting for reboot
+  ansible.builtin.wait_for_connection:
+      delay: 60
+      timeout: 200
+
+- name: reset_connection ssh connection 
+  ansible.builtin.meta: reset_connection
+
+#- name: Gather Facts
+#  cisco.asa.asa_facts:
+#    gather_subset: min
+
+#- debug:
+#    msg: "{{ ansible_facts['net_image'] }}"
+

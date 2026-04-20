@@ -1,0 +1,6 @@
+#ansible_host: 18.218.31.255
+ansible_become_user: admin
+ansible_network_os: asa
+ansible_connection: network_cli
+ansible_become: 'yes'
+ansible_become_method: enable

@@ -1,0 +1,73 @@
+l2_interfaces:
+-   name: Ethernet1
+-   access:
+        vlan: 10
+    name: Ethernet2
+-   access:
+        vlan: 10
+    name: Ethernet3
+-   access:
+        vlan: 10
+    name: Ethernet4
+-   access:
+        vlan: 10
+    name: Ethernet5
+-   access:
+        vlan: 10
+    name: Ethernet6
+-   access:
+        vlan: 10
+    name: Ethernet7
+-   access:
+        vlan: 10
+    name: Ethernet8
+-   access:
+        vlan: 10
+    name: Ethernet9
+-   access:
+        vlan: 10
+    name: Ethernet10
+-   access:
+        vlan: 20
+    name: Ethernet11
+-   access:
+        vlan: 20
+    mode: trunk
+    name: Ethernet12
+    trunk:
+        native_vlan: 20
+        trunk_allowed_vlans:
+        - '20'
+        - '30'
+-   access:
+        vlan: 20
+    mode: trunk
+    name: Ethernet13
+    trunk:
+        native_vlan: 20
+        trunk_allowed_vlans:
+        - '20'
+        - '30'
+-   access:
+        vlan: 20
+    name: Ethernet14
+-   access:
+        vlan: 20
+    name: Ethernet15
+-   access:
+        vlan: 20
+    name: Ethernet16
+-   access:
+        vlan: 20
+    name: Ethernet17
+-   name: Ethernet18
+    access:
+        vlan: 100
+-   name: Ethernet19
+    access:
+        vlan: 101
+-   mode: trunk
+    name: Ethernet20
+    trunk:
+        native_vlan: 999
+-   name: Management1
