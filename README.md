@@ -1,8 +1,8 @@
 # network_demos
 
-Don't Use (April 20 2026)
-This REPO is going away soon!
-A new backend for Network workshops using ContainerLabs is in progress.
+**Don't Use (April 20 2026)**
+* This REPO is going away soon!
+* A new backend for Network workshops using ContainerLabs is in progress.
 
 This repository includes several "ready to go" Ansible automation demos for multi-vendor networking. Please note, these demos are intended for Red Hat employees and require a RHDP reservation for an aap2-workshop-networking-automation POD https://demo.redhat.com/catalog?search=network&item=babylon-catalog-prod%2Fansiblebu.aap2-workshop-networking-automation.prod
 
