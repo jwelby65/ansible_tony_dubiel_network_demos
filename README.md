@@ -1,6 +1,6 @@
 # network_demos
 
-Don't Use
+Don't Use (April 20 2026)
 This REPO is going away soon!
 A new backend for Network workshops using ContainerLabs is in progress.
 
